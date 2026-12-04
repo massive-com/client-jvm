@@ -57,6 +57,12 @@ class GetOptionsChain200ResponseResultsInnerDayTest : ShouldSpec() {
             //modelInstance.high shouldBe ("TODO")
         }
 
+        // to test the property `lastUpdated` - The nanosecond timestamp of when this information was updated.
+        should("test lastUpdated") {
+            // uncomment below to test the property
+            //modelInstance.lastUpdated shouldBe ("TODO")
+        }
+
         // to test the property `low` - The lowest price for the contract of the day.
         should("test low") {
             // uncomment below to test the property
@@ -69,13 +75,13 @@ class GetOptionsChain200ResponseResultsInnerDayTest : ShouldSpec() {
             //modelInstance.`open` shouldBe ("TODO")
         }
 
-        // to test the property `previousClose` - The closing price for the contract of previous trading day.
+        // to test the property `previousClose` - The closing price for the contract of previous trading day. It is retained across the daily session rollover, and is absent only for a contract with no completed prior session.
         should("test previousClose") {
             // uncomment below to test the property
             //modelInstance.previousClose shouldBe ("TODO")
         }
 
-        // to test the property `volume` - The trading volume for the contract of the day.
+        // to test the property `volume` - The trading volume for the contract of the day. A value of 0 means the contract has not traded yet in the current session.
         should("test volume") {
             // uncomment below to test the property
             //modelInstance.volume shouldBe ("TODO")
@@ -85,12 +91,6 @@ class GetOptionsChain200ResponseResultsInnerDayTest : ShouldSpec() {
         should("test vwap") {
             // uncomment below to test the property
             //modelInstance.vwap shouldBe ("TODO")
-        }
-
-        // to test the property `lastUpdated` - The nanosecond timestamp of when this information was updated.
-        should("test lastUpdated") {
-            // uncomment below to test the property
-            //modelInstance.lastUpdated shouldBe ("TODO")
         }
 
     }
