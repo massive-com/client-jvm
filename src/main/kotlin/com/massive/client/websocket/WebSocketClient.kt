@@ -50,6 +50,20 @@ sealed class Market(val market: String) {
     object Forex : Market("forex")
     object Crypto : Market("crypto")
     object Indices : Market("indices")
+
+    // Indices business feeds. Business customers open one connection per licensed
+    // feed, using Feed.BusinessFeed (real-time) or Feed.DelayedBusinessFeed
+    // (15-minute delayed).
+    object IndicesCboeMain : Market("indices/cboe-main")
+    object IndicesCboeCGI : Market("indices/cboe-cgi")
+    object IndicesCboeFTSE : Market("indices/cboe-ftse")
+    object IndicesCboeMSCI : Market("indices/cboe-msci")
+    object IndicesCboeCCCY : Market("indices/cboe-cccy")
+    object IndicesCboeINAV : Market("indices/cboe-inav")
+    object IndicesCboeMorningstar : Market("indices/cboe-mstar")
+    object IndicesNasdaqGIDS : Market("indices/nasdaq-gids")
+    object IndicesCMEDowJones : Market("indices/cme-dow-jones")
+
     object Futures : Market("futures")
     object LaunchpadStocks : Market("stocks")
     object LaunchpadOptions : Market("options")
@@ -229,9 +243,10 @@ constructor(
     private suspend fun processFrame(frame: Frame) {
         try {
             if (activeConnection?.isAuthenticated == false) {
-                if (parseAuthenticationFrame(frame)) {
-                    return
-                }
+                // Calls onAuthenticated. The frame still goes to onReceive below, as it did
+                // before onAuthenticated worked, so code that subscribes on auth_success there
+                // keeps working.
+                parseAuthenticationFrame(frame)
             }
 
             if (sendRaw) {
@@ -246,8 +261,9 @@ constructor(
         }
     }
 
+    // internal, not private, so the message parsing can be tested without a connection.
     @Throws(SerializationException::class)
-    private fun processFrameJson(
+    internal fun processFrameJson(
             market: Market,
             feed: Feed,
             frame: JsonElement,
@@ -263,7 +279,16 @@ constructor(
                     when (market) {
                         Market.Stocks -> parseStockMessage(frame)
                         Market.Options -> parseOptionMessage(frame)
-                        Market.Indices -> parseIndicesMessage(frame)
+                        Market.Indices,
+                        Market.IndicesCboeMain,
+                        Market.IndicesCboeCGI,
+                        Market.IndicesCboeFTSE,
+                        Market.IndicesCboeMSCI,
+                        Market.IndicesCboeCCCY,
+                        Market.IndicesCboeINAV,
+                        Market.IndicesCboeMorningstar,
+                        Market.IndicesNasdaqGIDS,
+                        Market.IndicesCMEDowJones -> parseIndicesMessage(frame)
                         Market.Forex -> parseForexMessage(frame)
                         Market.Crypto -> parseCryptoMessage(frame)
                         Market.Futures -> parseFuturesMessage(frame)
@@ -396,8 +421,9 @@ constructor(
         return false
     }
 
+    // internal, not private, so the authentication handling can be tested without a connection.
     @Throws(SerializationException::class)
-    private fun parseStatusMessageForAuthenticationResult(message: JsonElement): Boolean {
+    internal fun parseStatusMessageForAuthenticationResult(message: JsonElement): Boolean {
         if (message.isStatusMessage()) {
             val status = serializer.decodeFromJsonElement(StatusMessage.serializer(), message)
             if (status.message == "authenticated") {
@@ -414,7 +440,8 @@ constructor(
      * If the first byte in the message is an open square bracket, this frame is housing an array
      */
     private fun JsonElement.isStatusMessage() =
-            this is JsonObject && JsonPrimitive(EVENT_TYPE_MESSAGE_KEY).contentOrNull == "status"
+            this is JsonObject &&
+                    this[EVENT_TYPE_MESSAGE_KEY]?.jsonPrimitive?.contentOrNull == "status"
 }
 
 private class WebSocketConnection(
