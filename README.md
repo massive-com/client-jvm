@@ -128,6 +128,25 @@ Done.
 > Tip: minute aggregates only arrive while the market is open. Outside market hours you'll still
 > see the authentication and subscription status messages, confirming the connection works.
 
+### Indices for business
+
+Indices business customers open one connection per licensed feed. Set `market` to the feed, with
+`Feed.BusinessFeed` for real-time or `Feed.DelayedBusinessFeed` for 15-minute delayed:
+
+```kotlin
+val client = MassiveWebSocketClient(
+    apiKey = System.getenv("MASSIVE_API_KEY"),
+    feed = Feed.BusinessFeed,
+    market = Market.IndicesCboeMain, // wss://business.massive.com/indices/cboe-main
+    listener = listener,
+)
+```
+
+The feeds are `IndicesCboeMain`, `IndicesCboeCGI`, `IndicesCboeFTSE`, `IndicesCboeMSCI`,
+`IndicesCboeCCCY`, `IndicesCboeINAV`, `IndicesCboeMorningstar`, `IndicesNasdaqGIDS` and
+`IndicesCMEDowJones`. Channels are the same as `Market.Indices`
+(`MassiveWebSocketChannel.Indices.Value`, `AggPerMinute`, `AggPerSecond`).
+
 ---
 
 ## Using the REST client
