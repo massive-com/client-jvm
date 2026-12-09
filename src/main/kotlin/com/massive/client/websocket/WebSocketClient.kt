@@ -243,9 +243,10 @@ constructor(
     private suspend fun processFrame(frame: Frame) {
         try {
             if (activeConnection?.isAuthenticated == false) {
-                if (parseAuthenticationFrame(frame)) {
-                    return
-                }
+                // Calls onAuthenticated. The frame still goes to onReceive below, as it did
+                // before onAuthenticated worked, so code that subscribes on auth_success there
+                // keeps working.
+                parseAuthenticationFrame(frame)
             }
 
             if (sendRaw) {
