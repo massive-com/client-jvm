@@ -95,6 +95,7 @@ import com.massive.client.models.GetOptionsV1AnalyticsExpiration200Response
 import com.massive.client.models.GetOptionsV1AnalyticsStrike200Response
 import com.massive.client.models.GetOptionsV1AnalyticsUnderlying200Response
 import com.massive.client.models.GetOptionsV1Exchanges200Response
+import com.massive.client.models.GetOptionsV1FlexTrades200Response
 import com.massive.client.models.GetOptionsV1OpenInterest200Response
 import com.massive.client.models.GetOptionsV1OpenInterestUnderlying200Response
 import com.massive.client.models.GetOptionsV1UnusualTrades200Response
@@ -1510,6 +1511,22 @@ class DefaultApiTest : ShouldSpec() {
             // uncomment below to test getOptionsV1Exchanges
             //val limit : kotlin.Int = 56 // kotlin.Int | Limit the maximum number of results returned. Defaults to '100' if not specified. The maximum allowed limit is '1000'.
             //val result : GetOptionsV1Exchanges200Response = apiInstance.getOptionsV1Exchanges(limit)
+            //result shouldBe ("TODO")
+        }
+
+        // to test getOptionsV1FlexTrades
+        should("test getOptionsV1FlexTrades") {
+            // uncomment below to test getOptionsV1FlexTrades
+            //val timestamp : kotlin.String = timestamp_example // kotlin.String | The SIP timestamp in Unix nanoseconds. Value must be an integer timestamp in nanoseconds, formatted 'yyyy-mm-dd', or ISO 8601/RFC 3339 (e.g. '2024-05-28T20:27:41Z').
+            //val timestampGt : kotlin.String = timestampGt_example // kotlin.String | Filter greater than the value. Value must be an integer timestamp in nanoseconds, formatted 'yyyy-mm-dd', or ISO 8601/RFC 3339 (e.g. '2024-05-28T20:27:41Z').
+            //val timestampGte : kotlin.String = timestampGte_example // kotlin.String | Filter greater than or equal to the value. Value must be an integer timestamp in nanoseconds, formatted 'yyyy-mm-dd', or ISO 8601/RFC 3339 (e.g. '2024-05-28T20:27:41Z').
+            //val timestampLt : kotlin.String = timestampLt_example // kotlin.String | Filter less than the value. Value must be an integer timestamp in nanoseconds, formatted 'yyyy-mm-dd', or ISO 8601/RFC 3339 (e.g. '2024-05-28T20:27:41Z').
+            //val timestampLte : kotlin.String = timestampLte_example // kotlin.String | Filter less than or equal to the value. Value must be an integer timestamp in nanoseconds, formatted 'yyyy-mm-dd', or ISO 8601/RFC 3339 (e.g. '2024-05-28T20:27:41Z').
+            //val underlyingTicker : kotlin.String = underlyingTicker_example // kotlin.String | The underlying symbol as printed by the exchange. Omitted on a package header whose legs are on different underlyings.
+            //val underlyingTickerAnyOf : kotlin.String = underlyingTickerAnyOf_example // kotlin.String | Filter equal to any of the values. Multiple values can be specified by using a comma separated list.
+            //val limit : kotlin.Int = 56 // kotlin.Int | Limit the maximum number of results returned. Defaults to '1000' if not specified. The maximum allowed limit is '50000'.
+            //val sort : kotlin.String = sort_example // kotlin.String | A comma separated list of sort columns. For each column, append '.asc' or '.desc' to specify the sort direction. The sort column defaults to 'timestamp' if not specified. The sort order defaults to 'asc' if not specified.
+            //val result : GetOptionsV1FlexTrades200Response = apiInstance.getOptionsV1FlexTrades(timestamp, timestampGt, timestampGte, timestampLt, timestampLte, underlyingTicker, underlyingTickerAnyOf, limit, sort)
             //result shouldBe ("TODO")
         }
 

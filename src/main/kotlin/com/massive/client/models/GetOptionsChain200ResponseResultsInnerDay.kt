@@ -28,18 +28,18 @@ import com.squareup.moshi.Json
 import com.squareup.moshi.JsonClass
 
 /**
- * The most recent daily bar for this contract.
+ * The daily bar for this contract in the current trading session.  Values describe the current trading session only; nothing carries over from the previous session apart from `previous_close`. On a trading day, a contract that has not traded yet reports `volume: 0` and `previous_close`, with the other fields omitted. On a weekend or market holiday, the bar from the last trading session is returned.
  *
  * @param change The value of the price change for the contract from the previous trading day.
  * @param changePercent The percent of the price change for the contract from the previous trading day.
  * @param close The closing price for the contract of the day.
  * @param high The highest price for the contract of the day.
+ * @param lastUpdated The nanosecond timestamp of when this information was updated.
  * @param low The lowest price for the contract of the day.
  * @param `open` The open price for the contract of the day.
- * @param previousClose The closing price for the contract of previous trading day.
- * @param volume The trading volume for the contract of the day.
+ * @param previousClose The closing price for the contract of previous trading day. It is retained across the daily session rollover, and is absent only for a contract with no completed prior session.
+ * @param volume The trading volume for the contract of the day. A value of 0 means the contract has not traded yet in the current session.
  * @param vwap The trading volume weighted average price for the contract of the day.
- * @param lastUpdated The nanosecond timestamp of when this information was updated.
  */
 
 
@@ -47,43 +47,43 @@ data class GetOptionsChain200ResponseResultsInnerDay (
 
     /* The value of the price change for the contract from the previous trading day. */
     @Json(name = "change")
-    val change: kotlin.Double,
+    val change: kotlin.Double? = null,
 
     /* The percent of the price change for the contract from the previous trading day. */
     @Json(name = "change_percent")
-    val changePercent: kotlin.Double,
+    val changePercent: kotlin.Double? = null,
 
     /* The closing price for the contract of the day. */
     @Json(name = "close")
-    val close: kotlin.Double,
+    val close: kotlin.Double? = null,
 
     /* The highest price for the contract of the day. */
     @Json(name = "high")
-    val high: kotlin.Double,
-
-    /* The lowest price for the contract of the day. */
-    @Json(name = "low")
-    val low: kotlin.Double,
-
-    /* The open price for the contract of the day. */
-    @Json(name = "open")
-    val `open`: kotlin.Double,
-
-    /* The closing price for the contract of previous trading day. */
-    @Json(name = "previous_close")
-    val previousClose: kotlin.Double,
-
-    /* The trading volume for the contract of the day. */
-    @Json(name = "volume")
-    val volume: kotlin.Double,
-
-    /* The trading volume weighted average price for the contract of the day. */
-    @Json(name = "vwap")
-    val vwap: kotlin.Double,
+    val high: kotlin.Double? = null,
 
     /* The nanosecond timestamp of when this information was updated. */
     @Json(name = "last_updated")
-    val lastUpdated: kotlin.Long? = null
+    val lastUpdated: kotlin.Long? = null,
+
+    /* The lowest price for the contract of the day. */
+    @Json(name = "low")
+    val low: kotlin.Double? = null,
+
+    /* The open price for the contract of the day. */
+    @Json(name = "open")
+    val `open`: kotlin.Double? = null,
+
+    /* The closing price for the contract of previous trading day. It is retained across the daily session rollover, and is absent only for a contract with no completed prior session. */
+    @Json(name = "previous_close")
+    val previousClose: kotlin.Double? = null,
+
+    /* The trading volume for the contract of the day. A value of 0 means the contract has not traded yet in the current session. */
+    @Json(name = "volume")
+    val volume: kotlin.Double? = null,
+
+    /* The trading volume weighted average price for the contract of the day. */
+    @Json(name = "vwap")
+    val vwap: kotlin.Double? = null
 
 ) {
 

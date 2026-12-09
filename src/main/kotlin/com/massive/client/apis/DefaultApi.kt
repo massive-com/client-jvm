@@ -95,6 +95,7 @@ import com.massive.client.models.GetOptionsV1AnalyticsExpiration200Response
 import com.massive.client.models.GetOptionsV1AnalyticsStrike200Response
 import com.massive.client.models.GetOptionsV1AnalyticsUnderlying200Response
 import com.massive.client.models.GetOptionsV1Exchanges200Response
+import com.massive.client.models.GetOptionsV1FlexTrades200Response
 import com.massive.client.models.GetOptionsV1OpenInterest200Response
 import com.massive.client.models.GetOptionsV1OpenInterestUnderlying200Response
 import com.massive.client.models.GetOptionsV1UnusualTrades200Response
@@ -11046,6 +11047,132 @@ open class DefaultApi(basePath: kotlin.String = defaultBasePath, client: Call.Fa
         return RequestConfig(
             method = RequestMethod.GET,
             path = "/options/v1/exchanges",
+            query = localVariableQuery,
+            headers = localVariableHeaders,
+            requiresAuthentication = true,
+            body = localVariableBody
+        )
+    }
+
+    /**
+     * GET /options/v1/flex-trades
+     * 
+     * FLEX option trades parsed from OPRA administrative messages, with multi-leg packages, delta-adjusted-at-close (DAC) adjustments and cancels linked. One record per FLEX print. Cboe (exchange 302) only for now.
+     * @param timestamp The SIP timestamp in Unix nanoseconds. Value must be an integer timestamp in nanoseconds, formatted &#39;yyyy-mm-dd&#39;, or ISO 8601/RFC 3339 (e.g. &#39;2024-05-28T20:27:41Z&#39;). (optional)
+     * @param timestampGt Filter greater than the value. Value must be an integer timestamp in nanoseconds, formatted &#39;yyyy-mm-dd&#39;, or ISO 8601/RFC 3339 (e.g. &#39;2024-05-28T20:27:41Z&#39;). (optional)
+     * @param timestampGte Filter greater than or equal to the value. Value must be an integer timestamp in nanoseconds, formatted &#39;yyyy-mm-dd&#39;, or ISO 8601/RFC 3339 (e.g. &#39;2024-05-28T20:27:41Z&#39;). (optional)
+     * @param timestampLt Filter less than the value. Value must be an integer timestamp in nanoseconds, formatted &#39;yyyy-mm-dd&#39;, or ISO 8601/RFC 3339 (e.g. &#39;2024-05-28T20:27:41Z&#39;). (optional)
+     * @param timestampLte Filter less than or equal to the value. Value must be an integer timestamp in nanoseconds, formatted &#39;yyyy-mm-dd&#39;, or ISO 8601/RFC 3339 (e.g. &#39;2024-05-28T20:27:41Z&#39;). (optional)
+     * @param underlyingTicker The underlying symbol as printed by the exchange. Omitted on a package header whose legs are on different underlyings. (optional)
+     * @param underlyingTickerAnyOf Filter equal to any of the values. Multiple values can be specified by using a comma separated list. (optional)
+     * @param limit Limit the maximum number of results returned. Defaults to &#39;1000&#39; if not specified. The maximum allowed limit is &#39;50000&#39;. (optional, default to 1000)
+     * @param sort A comma separated list of sort columns. For each column, append &#39;.asc&#39; or &#39;.desc&#39; to specify the sort direction. The sort column defaults to &#39;timestamp&#39; if not specified. The sort order defaults to &#39;asc&#39; if not specified. (optional, default to "timestamp.asc")
+     * @return GetOptionsV1FlexTrades200Response
+     * @throws IllegalStateException If the request is not correctly configured
+     * @throws IOException Rethrows the OkHttp execute method exception
+     * @throws UnsupportedOperationException If the API returns an informational or redirection response
+     * @throws ClientException If the API returns a client error response
+     * @throws ServerException If the API returns a server error response
+     */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
+    fun getOptionsV1FlexTrades(timestamp: kotlin.String? = null, timestampGt: kotlin.String? = null, timestampGte: kotlin.String? = null, timestampLt: kotlin.String? = null, timestampLte: kotlin.String? = null, underlyingTicker: kotlin.String? = null, underlyingTickerAnyOf: kotlin.String? = null, limit: kotlin.Int? = 1000, sort: kotlin.String? = "timestamp.asc") : GetOptionsV1FlexTrades200Response {
+        val localVarResponse = getOptionsV1FlexTradesWithHttpInfo(timestamp = timestamp, timestampGt = timestampGt, timestampGte = timestampGte, timestampLt = timestampLt, timestampLte = timestampLte, underlyingTicker = underlyingTicker, underlyingTickerAnyOf = underlyingTickerAnyOf, limit = limit, sort = sort)
+
+        return when (localVarResponse.responseType) {
+            ResponseType.Success -> (localVarResponse as Success<*>).data as GetOptionsV1FlexTrades200Response
+            ResponseType.Informational -> throw UnsupportedOperationException("Client does not support Informational responses.")
+            ResponseType.Redirection -> throw UnsupportedOperationException("Client does not support Redirection responses.")
+            ResponseType.ClientError -> {
+                val localVarError = localVarResponse as ClientError<*>
+                throw ClientException("Client error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+            ResponseType.ServerError -> {
+                val localVarError = localVarResponse as ServerError<*>
+                throw ServerException("Server error : ${localVarError.statusCode} ${localVarError.message.orEmpty()} ${localVarError.body}", localVarError.statusCode, localVarResponse)
+            }
+        }
+    }
+
+    /**
+     * GET /options/v1/flex-trades
+     * 
+     * FLEX option trades parsed from OPRA administrative messages, with multi-leg packages, delta-adjusted-at-close (DAC) adjustments and cancels linked. One record per FLEX print. Cboe (exchange 302) only for now.
+     * @param timestamp The SIP timestamp in Unix nanoseconds. Value must be an integer timestamp in nanoseconds, formatted &#39;yyyy-mm-dd&#39;, or ISO 8601/RFC 3339 (e.g. &#39;2024-05-28T20:27:41Z&#39;). (optional)
+     * @param timestampGt Filter greater than the value. Value must be an integer timestamp in nanoseconds, formatted &#39;yyyy-mm-dd&#39;, or ISO 8601/RFC 3339 (e.g. &#39;2024-05-28T20:27:41Z&#39;). (optional)
+     * @param timestampGte Filter greater than or equal to the value. Value must be an integer timestamp in nanoseconds, formatted &#39;yyyy-mm-dd&#39;, or ISO 8601/RFC 3339 (e.g. &#39;2024-05-28T20:27:41Z&#39;). (optional)
+     * @param timestampLt Filter less than the value. Value must be an integer timestamp in nanoseconds, formatted &#39;yyyy-mm-dd&#39;, or ISO 8601/RFC 3339 (e.g. &#39;2024-05-28T20:27:41Z&#39;). (optional)
+     * @param timestampLte Filter less than or equal to the value. Value must be an integer timestamp in nanoseconds, formatted &#39;yyyy-mm-dd&#39;, or ISO 8601/RFC 3339 (e.g. &#39;2024-05-28T20:27:41Z&#39;). (optional)
+     * @param underlyingTicker The underlying symbol as printed by the exchange. Omitted on a package header whose legs are on different underlyings. (optional)
+     * @param underlyingTickerAnyOf Filter equal to any of the values. Multiple values can be specified by using a comma separated list. (optional)
+     * @param limit Limit the maximum number of results returned. Defaults to &#39;1000&#39; if not specified. The maximum allowed limit is &#39;50000&#39;. (optional, default to 1000)
+     * @param sort A comma separated list of sort columns. For each column, append &#39;.asc&#39; or &#39;.desc&#39; to specify the sort direction. The sort column defaults to &#39;timestamp&#39; if not specified. The sort order defaults to &#39;asc&#39; if not specified. (optional, default to "timestamp.asc")
+     * @return ApiResponse<GetOptionsV1FlexTrades200Response?>
+     * @throws IllegalStateException If the request is not correctly configured
+     * @throws IOException Rethrows the OkHttp execute method exception
+     */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class)
+    fun getOptionsV1FlexTradesWithHttpInfo(timestamp: kotlin.String?, timestampGt: kotlin.String?, timestampGte: kotlin.String?, timestampLt: kotlin.String?, timestampLte: kotlin.String?, underlyingTicker: kotlin.String?, underlyingTickerAnyOf: kotlin.String?, limit: kotlin.Int?, sort: kotlin.String?) : ApiResponse<GetOptionsV1FlexTrades200Response?> {
+        val localVariableConfig = getOptionsV1FlexTradesRequestConfig(timestamp = timestamp, timestampGt = timestampGt, timestampGte = timestampGte, timestampLt = timestampLt, timestampLte = timestampLte, underlyingTicker = underlyingTicker, underlyingTickerAnyOf = underlyingTickerAnyOf, limit = limit, sort = sort)
+
+        return request<Unit, GetOptionsV1FlexTrades200Response>(
+            localVariableConfig
+        )
+    }
+
+    /**
+     * To obtain the request config of the operation getOptionsV1FlexTrades
+     *
+     * @param timestamp The SIP timestamp in Unix nanoseconds. Value must be an integer timestamp in nanoseconds, formatted &#39;yyyy-mm-dd&#39;, or ISO 8601/RFC 3339 (e.g. &#39;2024-05-28T20:27:41Z&#39;). (optional)
+     * @param timestampGt Filter greater than the value. Value must be an integer timestamp in nanoseconds, formatted &#39;yyyy-mm-dd&#39;, or ISO 8601/RFC 3339 (e.g. &#39;2024-05-28T20:27:41Z&#39;). (optional)
+     * @param timestampGte Filter greater than or equal to the value. Value must be an integer timestamp in nanoseconds, formatted &#39;yyyy-mm-dd&#39;, or ISO 8601/RFC 3339 (e.g. &#39;2024-05-28T20:27:41Z&#39;). (optional)
+     * @param timestampLt Filter less than the value. Value must be an integer timestamp in nanoseconds, formatted &#39;yyyy-mm-dd&#39;, or ISO 8601/RFC 3339 (e.g. &#39;2024-05-28T20:27:41Z&#39;). (optional)
+     * @param timestampLte Filter less than or equal to the value. Value must be an integer timestamp in nanoseconds, formatted &#39;yyyy-mm-dd&#39;, or ISO 8601/RFC 3339 (e.g. &#39;2024-05-28T20:27:41Z&#39;). (optional)
+     * @param underlyingTicker The underlying symbol as printed by the exchange. Omitted on a package header whose legs are on different underlyings. (optional)
+     * @param underlyingTickerAnyOf Filter equal to any of the values. Multiple values can be specified by using a comma separated list. (optional)
+     * @param limit Limit the maximum number of results returned. Defaults to &#39;1000&#39; if not specified. The maximum allowed limit is &#39;50000&#39;. (optional, default to 1000)
+     * @param sort A comma separated list of sort columns. For each column, append &#39;.asc&#39; or &#39;.desc&#39; to specify the sort direction. The sort column defaults to &#39;timestamp&#39; if not specified. The sort order defaults to &#39;asc&#39; if not specified. (optional, default to "timestamp.asc")
+     * @return RequestConfig
+     */
+    fun getOptionsV1FlexTradesRequestConfig(timestamp: kotlin.String?, timestampGt: kotlin.String?, timestampGte: kotlin.String?, timestampLt: kotlin.String?, timestampLte: kotlin.String?, underlyingTicker: kotlin.String?, underlyingTickerAnyOf: kotlin.String?, limit: kotlin.Int?, sort: kotlin.String?) : RequestConfig<Unit> {
+        val localVariableBody = null
+        val localVariableQuery: MultiValueMap = mutableMapOf<kotlin.String, kotlin.collections.List<kotlin.String>>()
+            .apply {
+                if (timestamp != null) {
+                    put("timestamp", listOf(timestamp.toString()))
+                }
+                if (timestampGt != null) {
+                    put("timestamp.gt", listOf(timestampGt.toString()))
+                }
+                if (timestampGte != null) {
+                    put("timestamp.gte", listOf(timestampGte.toString()))
+                }
+                if (timestampLt != null) {
+                    put("timestamp.lt", listOf(timestampLt.toString()))
+                }
+                if (timestampLte != null) {
+                    put("timestamp.lte", listOf(timestampLte.toString()))
+                }
+                if (underlyingTicker != null) {
+                    put("underlying_ticker", listOf(underlyingTicker.toString()))
+                }
+                if (underlyingTickerAnyOf != null) {
+                    put("underlying_ticker.any_of", listOf(underlyingTickerAnyOf.toString()))
+                }
+                if (limit != null) {
+                    put("limit", listOf(limit.toString()))
+                }
+                if (sort != null) {
+                    put("sort", listOf(sort.toString()))
+                }
+            }
+        val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Accept"] = "application/json"
+
+        return RequestConfig(
+            method = RequestMethod.GET,
+            path = "/options/v1/flex-trades",
             query = localVariableQuery,
             headers = localVariableHeaders,
             requiresAuthentication = true,
