@@ -420,8 +420,9 @@ constructor(
         return false
     }
 
+    // internal, not private, so the authentication handling can be tested without a connection.
     @Throws(SerializationException::class)
-    private fun parseStatusMessageForAuthenticationResult(message: JsonElement): Boolean {
+    internal fun parseStatusMessageForAuthenticationResult(message: JsonElement): Boolean {
         if (message.isStatusMessage()) {
             val status = serializer.decodeFromJsonElement(StatusMessage.serializer(), message)
             if (status.message == "authenticated") {
@@ -438,7 +439,8 @@ constructor(
      * If the first byte in the message is an open square bracket, this frame is housing an array
      */
     private fun JsonElement.isStatusMessage() =
-            this is JsonObject && JsonPrimitive(EVENT_TYPE_MESSAGE_KEY).contentOrNull == "status"
+            this is JsonObject &&
+                    this[EVENT_TYPE_MESSAGE_KEY]?.jsonPrimitive?.contentOrNull == "status"
 }
 
 private class WebSocketConnection(
