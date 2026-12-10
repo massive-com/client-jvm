@@ -37,11 +37,13 @@ import com.massive.client.models.GetBenzingaV1AnalystInsights200Response
 import com.massive.client.models.GetBenzingaV1AnalystInsights400Response
 import com.massive.client.models.GetBenzingaV1Analysts200Response
 import com.massive.client.models.GetBenzingaV1BullsBearsSay200Response
+import com.massive.client.models.GetBenzingaV1Calls200Response
 import com.massive.client.models.GetBenzingaV1ConsensusRatingsTicker200Response
 import com.massive.client.models.GetBenzingaV1Earnings200Response
 import com.massive.client.models.GetBenzingaV1Firms200Response
 import com.massive.client.models.GetBenzingaV1Guidance200Response
 import com.massive.client.models.GetBenzingaV1Ratings200Response
+import com.massive.client.models.GetBenzingaV1Transcripts200Response
 import com.massive.client.models.GetBenzingaV2News200Response
 import com.massive.client.models.GetConsumerSpendingEuV1MerchantAggregates200Response
 import com.massive.client.models.GetConsumerSpendingEuV1MerchantHierarchy200Response
@@ -340,6 +342,50 @@ class DefaultApiTest : ShouldSpec() {
             //result shouldBe ("TODO")
         }
 
+        // to test getBenzingaV1Calls
+        should("test getBenzingaV1Calls") {
+            // uncomment below to test getBenzingaV1Calls
+            //val ticker : kotlin.String = ticker_example // kotlin.String | The stock ticker symbol for the company associated with the conference call.
+            //val tickerAnyOf : kotlin.String = tickerAnyOf_example // kotlin.String | Filter equal to any of the values. Multiple values can be specified by using a comma separated list.
+            //val tickerGt : kotlin.String = tickerGt_example // kotlin.String | Filter greater than the value.
+            //val tickerGte : kotlin.String = tickerGte_example // kotlin.String | Filter greater than or equal to the value.
+            //val tickerLt : kotlin.String = tickerLt_example // kotlin.String | Filter less than the value.
+            //val tickerLte : kotlin.String = tickerLte_example // kotlin.String | Filter less than or equal to the value.
+            //val benzingaCallId : kotlin.String = benzingaCallId_example // kotlin.String | The unique identifier used by Benzinga for the conference call.
+            //val benzingaCallIdAnyOf : kotlin.String = benzingaCallIdAnyOf_example // kotlin.String | Filter equal to any of the values. Multiple values can be specified by using a comma separated list.
+            //val benzingaCallIdGt : kotlin.String = benzingaCallIdGt_example // kotlin.String | Filter greater than the value.
+            //val benzingaCallIdGte : kotlin.String = benzingaCallIdGte_example // kotlin.String | Filter greater than or equal to the value.
+            //val benzingaCallIdLt : kotlin.String = benzingaCallIdLt_example // kotlin.String | Filter less than the value.
+            //val benzingaCallIdLte : kotlin.String = benzingaCallIdLte_example // kotlin.String | Filter less than or equal to the value.
+            //val status : kotlin.String = status_example // kotlin.String | The status of the call: scheduled (on the calendar, not started), started or in_progress (live capture running), live_completed (live capture done, full-recording transcript pending), completed (processing finished; the final transcript), failed (capture or processing failed), invalid (not a usable call, such as a bad stream or the wrong event) or link_extraction_failed (no stream link found on the webcast page). A status can change: failed and invalid can become completed when Benzinga processes the call again. Other values may appear if Benzinga adds a status.
+            //val statusAnyOf : kotlin.String = statusAnyOf_example // kotlin.String | Filter equal to any of the values. Multiple values can be specified by using a comma separated list.
+            //val startTime : kotlin.String = startTime_example // kotlin.String | The timestamp (formatted as an ISO 8601 timestamp) when the conference call starts or started, as Benzinga reports it; a future time for a scheduled call. Value must be an integer timestamp in microseconds, formatted 'yyyy-mm-dd', or ISO 8601/RFC 3339 (e.g. '2024-05-28T20:27:41Z').
+            //val startTimeGt : kotlin.String = startTimeGt_example // kotlin.String | Filter greater than the value. Value must be an integer timestamp in microseconds, formatted 'yyyy-mm-dd', or ISO 8601/RFC 3339 (e.g. '2024-05-28T20:27:41Z').
+            //val startTimeGte : kotlin.String = startTimeGte_example // kotlin.String | Filter greater than or equal to the value. Value must be an integer timestamp in microseconds, formatted 'yyyy-mm-dd', or ISO 8601/RFC 3339 (e.g. '2024-05-28T20:27:41Z').
+            //val startTimeLt : kotlin.String = startTimeLt_example // kotlin.String | Filter less than the value. Value must be an integer timestamp in microseconds, formatted 'yyyy-mm-dd', or ISO 8601/RFC 3339 (e.g. '2024-05-28T20:27:41Z').
+            //val startTimeLte : kotlin.String = startTimeLte_example // kotlin.String | Filter less than or equal to the value. Value must be an integer timestamp in microseconds, formatted 'yyyy-mm-dd', or ISO 8601/RFC 3339 (e.g. '2024-05-28T20:27:41Z').
+            //val lastUpdated : kotlin.String = lastUpdated_example // kotlin.String | The timestamp (formatted as an ISO 8601 timestamp, UTC, microsecond precision) when Massive received this version of the call from Benzinga. A newer version of the call has a later value; delivering the same version again keeps its original time. Benzinga's own update time is not this value. Value must be an integer timestamp in microseconds, formatted 'yyyy-mm-dd', or ISO 8601/RFC 3339 (e.g. '2024-05-28T20:27:41Z').
+            //val lastUpdatedGt : kotlin.String = lastUpdatedGt_example // kotlin.String | Filter greater than the value. Value must be an integer timestamp in microseconds, formatted 'yyyy-mm-dd', or ISO 8601/RFC 3339 (e.g. '2024-05-28T20:27:41Z').
+            //val lastUpdatedGte : kotlin.String = lastUpdatedGte_example // kotlin.String | Filter greater than or equal to the value. Value must be an integer timestamp in microseconds, formatted 'yyyy-mm-dd', or ISO 8601/RFC 3339 (e.g. '2024-05-28T20:27:41Z').
+            //val lastUpdatedLt : kotlin.String = lastUpdatedLt_example // kotlin.String | Filter less than the value. Value must be an integer timestamp in microseconds, formatted 'yyyy-mm-dd', or ISO 8601/RFC 3339 (e.g. '2024-05-28T20:27:41Z').
+            //val lastUpdatedLte : kotlin.String = lastUpdatedLte_example // kotlin.String | Filter less than or equal to the value. Value must be an integer timestamp in microseconds, formatted 'yyyy-mm-dd', or ISO 8601/RFC 3339 (e.g. '2024-05-28T20:27:41Z').
+            //val fiscalYear : kotlin.Long = 789 // kotlin.Long | The fiscal year the call covers. Value must be an integer.
+            //val fiscalYearGt : kotlin.Long = 789 // kotlin.Long | Filter greater than the value. Value must be an integer.
+            //val fiscalYearGte : kotlin.Long = 789 // kotlin.Long | Filter greater than or equal to the value. Value must be an integer.
+            //val fiscalYearLt : kotlin.Long = 789 // kotlin.Long | Filter less than the value. Value must be an integer.
+            //val fiscalYearLte : kotlin.Long = 789 // kotlin.Long | Filter less than or equal to the value. Value must be an integer.
+            //val fiscalPeriod : kotlin.String = fiscalPeriod_example // kotlin.String | The fiscal period the call covers.
+            //val fiscalPeriodAnyOf : kotlin.String = fiscalPeriodAnyOf_example // kotlin.String | Filter equal to any of the values. Multiple values can be specified by using a comma separated list.
+            //val fiscalPeriodGt : kotlin.String = fiscalPeriodGt_example // kotlin.String | Filter greater than the value.
+            //val fiscalPeriodGte : kotlin.String = fiscalPeriodGte_example // kotlin.String | Filter greater than or equal to the value.
+            //val fiscalPeriodLt : kotlin.String = fiscalPeriodLt_example // kotlin.String | Filter less than the value.
+            //val fiscalPeriodLte : kotlin.String = fiscalPeriodLte_example // kotlin.String | Filter less than or equal to the value.
+            //val limit : kotlin.Int = 56 // kotlin.Int | Limit the maximum number of results returned. Defaults to '100' if not specified. The maximum allowed limit is '1000'.
+            //val sort : kotlin.String = sort_example // kotlin.String | A comma separated list of sort columns. For each column, append '.asc' or '.desc' to specify the sort direction. The sort column defaults to 'start_time' if not specified. The sort order defaults to 'desc' if not specified.
+            //val result : GetBenzingaV1Calls200Response = apiInstance.getBenzingaV1Calls(ticker, tickerAnyOf, tickerGt, tickerGte, tickerLt, tickerLte, benzingaCallId, benzingaCallIdAnyOf, benzingaCallIdGt, benzingaCallIdGte, benzingaCallIdLt, benzingaCallIdLte, status, statusAnyOf, startTime, startTimeGt, startTimeGte, startTimeLt, startTimeLte, lastUpdated, lastUpdatedGt, lastUpdatedGte, lastUpdatedLt, lastUpdatedLte, fiscalYear, fiscalYearGt, fiscalYearGte, fiscalYearLt, fiscalYearLte, fiscalPeriod, fiscalPeriodAnyOf, fiscalPeriodGt, fiscalPeriodGte, fiscalPeriodLt, fiscalPeriodLte, limit, sort)
+            //result shouldBe ("TODO")
+        }
+
         // to test getBenzingaV1ConsensusRatingsTicker
         should("test getBenzingaV1ConsensusRatingsTicker") {
             // uncomment below to test getBenzingaV1ConsensusRatingsTicker
@@ -542,6 +588,56 @@ class DefaultApiTest : ShouldSpec() {
             //val limit : kotlin.Int = 56 // kotlin.Int | Limit the maximum number of results returned. Defaults to '100' if not specified. The maximum allowed limit is '50000'.
             //val sort : kotlin.String = sort_example // kotlin.String | A comma separated list of sort columns. For each column, append '.asc' or '.desc' to specify the sort direction. The sort column defaults to 'last_updated' if not specified. The sort order defaults to 'desc' if not specified.
             //val result : GetBenzingaV1Ratings200Response = apiInstance.getBenzingaV1Ratings(date, dateAnyOf, dateGt, dateGte, dateLt, dateLte, ticker, tickerAnyOf, tickerGt, tickerGte, tickerLt, tickerLte, importance, importanceGt, importanceGte, importanceLt, importanceLte, lastUpdated, lastUpdatedGt, lastUpdatedGte, lastUpdatedLt, lastUpdatedLte, ratingAction, ratingActionAnyOf, ratingActionGt, ratingActionGte, ratingActionLt, ratingActionLte, priceTargetAction, priceTargetActionAnyOf, priceTargetActionGt, priceTargetActionGte, priceTargetActionLt, priceTargetActionLte, benzingaId, benzingaIdAnyOf, benzingaIdGt, benzingaIdGte, benzingaIdLt, benzingaIdLte, benzingaAnalystId, benzingaAnalystIdAnyOf, benzingaAnalystIdGt, benzingaAnalystIdGte, benzingaAnalystIdLt, benzingaAnalystIdLte, benzingaFirmId, benzingaFirmIdAnyOf, benzingaFirmIdGt, benzingaFirmIdGte, benzingaFirmIdLt, benzingaFirmIdLte, limit, sort)
+            //result shouldBe ("TODO")
+        }
+
+        // to test getBenzingaV1Transcripts
+        should("test getBenzingaV1Transcripts") {
+            // uncomment below to test getBenzingaV1Transcripts
+            //val ticker : kotlin.String = ticker_example // kotlin.String | The stock ticker symbol for the company associated with the conference call.
+            //val tickerAnyOf : kotlin.String = tickerAnyOf_example // kotlin.String | Filter equal to any of the values. Multiple values can be specified by using a comma separated list.
+            //val tickerGt : kotlin.String = tickerGt_example // kotlin.String | Filter greater than the value.
+            //val tickerGte : kotlin.String = tickerGte_example // kotlin.String | Filter greater than or equal to the value.
+            //val tickerLt : kotlin.String = tickerLt_example // kotlin.String | Filter less than the value.
+            //val tickerLte : kotlin.String = tickerLte_example // kotlin.String | Filter less than or equal to the value.
+            //val benzingaCallId : kotlin.String = benzingaCallId_example // kotlin.String | The unique identifier used by Benzinga for the conference call.
+            //val benzingaCallIdAnyOf : kotlin.String = benzingaCallIdAnyOf_example // kotlin.String | Filter equal to any of the values. Multiple values can be specified by using a comma separated list.
+            //val benzingaCallIdGt : kotlin.String = benzingaCallIdGt_example // kotlin.String | Filter greater than the value.
+            //val benzingaCallIdGte : kotlin.String = benzingaCallIdGte_example // kotlin.String | Filter greater than or equal to the value.
+            //val benzingaCallIdLt : kotlin.String = benzingaCallIdLt_example // kotlin.String | Filter less than the value.
+            //val benzingaCallIdLte : kotlin.String = benzingaCallIdLte_example // kotlin.String | Filter less than or equal to the value.
+            //val transcriptionMode : kotlin.String = transcriptionMode_example // kotlin.String | The mode of transcription. Possible values: live (transcribed in real time during the call), non_live (transcribed from the recording after the call ended), or null.
+            //val transcriptionModeAnyOf : kotlin.String = transcriptionModeAnyOf_example // kotlin.String | Filter equal to any of the values. Multiple values can be specified by using a comma separated list.
+            //val transcriptionModeGt : kotlin.String = transcriptionModeGt_example // kotlin.String | Filter greater than the value.
+            //val transcriptionModeGte : kotlin.String = transcriptionModeGte_example // kotlin.String | Filter greater than or equal to the value.
+            //val transcriptionModeLt : kotlin.String = transcriptionModeLt_example // kotlin.String | Filter less than the value.
+            //val transcriptionModeLte : kotlin.String = transcriptionModeLte_example // kotlin.String | Filter less than or equal to the value.
+            //val status : kotlin.String = status_example // kotlin.String | The status of the call: scheduled (on the calendar, not started), started or in_progress (live capture running), live_completed (live capture done, full-recording transcript pending), completed (processing finished; the final transcript), failed (capture or processing failed), invalid (not a usable call, such as a bad stream or the wrong event) or link_extraction_failed (no stream link found on the webcast page). A status can change: failed and invalid can become completed when Benzinga processes the call again. Other values may appear if Benzinga adds a status.
+            //val statusAnyOf : kotlin.String = statusAnyOf_example // kotlin.String | Filter equal to any of the values. Multiple values can be specified by using a comma separated list.
+            //val startTime : kotlin.String = startTime_example // kotlin.String | The timestamp (formatted as an ISO 8601 timestamp) when the conference call starts or started, as Benzinga reports it; a future time for a scheduled call. Value must be an integer timestamp in microseconds, formatted 'yyyy-mm-dd', or ISO 8601/RFC 3339 (e.g. '2024-05-28T20:27:41Z').
+            //val startTimeGt : kotlin.String = startTimeGt_example // kotlin.String | Filter greater than the value. Value must be an integer timestamp in microseconds, formatted 'yyyy-mm-dd', or ISO 8601/RFC 3339 (e.g. '2024-05-28T20:27:41Z').
+            //val startTimeGte : kotlin.String = startTimeGte_example // kotlin.String | Filter greater than or equal to the value. Value must be an integer timestamp in microseconds, formatted 'yyyy-mm-dd', or ISO 8601/RFC 3339 (e.g. '2024-05-28T20:27:41Z').
+            //val startTimeLt : kotlin.String = startTimeLt_example // kotlin.String | Filter less than the value. Value must be an integer timestamp in microseconds, formatted 'yyyy-mm-dd', or ISO 8601/RFC 3339 (e.g. '2024-05-28T20:27:41Z').
+            //val startTimeLte : kotlin.String = startTimeLte_example // kotlin.String | Filter less than or equal to the value. Value must be an integer timestamp in microseconds, formatted 'yyyy-mm-dd', or ISO 8601/RFC 3339 (e.g. '2024-05-28T20:27:41Z').
+            //val lastUpdated : kotlin.String = lastUpdated_example // kotlin.String | The timestamp (formatted as an ISO 8601 timestamp, UTC, microsecond precision) when Massive received this version of the call's transcripts from Benzinga. A newer version (a growing live transcript, a final transcript, a correction) has a later value; delivering the same version again keeps its original time. Benzinga's own update time is not this value. Value must be an integer timestamp in microseconds, formatted 'yyyy-mm-dd', or ISO 8601/RFC 3339 (e.g. '2024-05-28T20:27:41Z').
+            //val lastUpdatedGt : kotlin.String = lastUpdatedGt_example // kotlin.String | Filter greater than the value. Value must be an integer timestamp in microseconds, formatted 'yyyy-mm-dd', or ISO 8601/RFC 3339 (e.g. '2024-05-28T20:27:41Z').
+            //val lastUpdatedGte : kotlin.String = lastUpdatedGte_example // kotlin.String | Filter greater than or equal to the value. Value must be an integer timestamp in microseconds, formatted 'yyyy-mm-dd', or ISO 8601/RFC 3339 (e.g. '2024-05-28T20:27:41Z').
+            //val lastUpdatedLt : kotlin.String = lastUpdatedLt_example // kotlin.String | Filter less than the value. Value must be an integer timestamp in microseconds, formatted 'yyyy-mm-dd', or ISO 8601/RFC 3339 (e.g. '2024-05-28T20:27:41Z').
+            //val lastUpdatedLte : kotlin.String = lastUpdatedLte_example // kotlin.String | Filter less than or equal to the value. Value must be an integer timestamp in microseconds, formatted 'yyyy-mm-dd', or ISO 8601/RFC 3339 (e.g. '2024-05-28T20:27:41Z').
+            //val fiscalYear : kotlin.Long = 789 // kotlin.Long | The fiscal year the call covers. Value must be an integer.
+            //val fiscalYearGt : kotlin.Long = 789 // kotlin.Long | Filter greater than the value. Value must be an integer.
+            //val fiscalYearGte : kotlin.Long = 789 // kotlin.Long | Filter greater than or equal to the value. Value must be an integer.
+            //val fiscalYearLt : kotlin.Long = 789 // kotlin.Long | Filter less than the value. Value must be an integer.
+            //val fiscalYearLte : kotlin.Long = 789 // kotlin.Long | Filter less than or equal to the value. Value must be an integer.
+            //val fiscalPeriod : kotlin.String = fiscalPeriod_example // kotlin.String | The fiscal period the call covers.
+            //val fiscalPeriodAnyOf : kotlin.String = fiscalPeriodAnyOf_example // kotlin.String | Filter equal to any of the values. Multiple values can be specified by using a comma separated list.
+            //val fiscalPeriodGt : kotlin.String = fiscalPeriodGt_example // kotlin.String | Filter greater than the value.
+            //val fiscalPeriodGte : kotlin.String = fiscalPeriodGte_example // kotlin.String | Filter greater than or equal to the value.
+            //val fiscalPeriodLt : kotlin.String = fiscalPeriodLt_example // kotlin.String | Filter less than the value.
+            //val fiscalPeriodLte : kotlin.String = fiscalPeriodLte_example // kotlin.String | Filter less than or equal to the value.
+            //val limit : kotlin.Int = 56 // kotlin.Int | Limit the maximum number of results returned. Defaults to '10' if not specified. The maximum allowed limit is '100'.
+            //val sort : kotlin.String = sort_example // kotlin.String | A comma separated list of sort columns. For each column, append '.asc' or '.desc' to specify the sort direction. The sort column defaults to 'start_time' if not specified. The sort order defaults to 'desc' if not specified.
+            //val result : GetBenzingaV1Transcripts200Response = apiInstance.getBenzingaV1Transcripts(ticker, tickerAnyOf, tickerGt, tickerGte, tickerLt, tickerLte, benzingaCallId, benzingaCallIdAnyOf, benzingaCallIdGt, benzingaCallIdGte, benzingaCallIdLt, benzingaCallIdLte, transcriptionMode, transcriptionModeAnyOf, transcriptionModeGt, transcriptionModeGte, transcriptionModeLt, transcriptionModeLte, status, statusAnyOf, startTime, startTimeGt, startTimeGte, startTimeLt, startTimeLte, lastUpdated, lastUpdatedGt, lastUpdatedGte, lastUpdatedLt, lastUpdatedLte, fiscalYear, fiscalYearGt, fiscalYearGte, fiscalYearLt, fiscalYearLte, fiscalPeriod, fiscalPeriodAnyOf, fiscalPeriodGt, fiscalPeriodGte, fiscalPeriodLt, fiscalPeriodLte, limit, sort)
             //result shouldBe ("TODO")
         }
 
