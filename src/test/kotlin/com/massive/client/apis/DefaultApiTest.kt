@@ -143,6 +143,7 @@ import com.massive.client.models.GetStocksV1Splits200Response
 import com.massive.client.models.GetStocksVXFloat200Response
 import com.massive.client.models.GetTicker200Response
 import com.massive.client.models.GetTmxV1CorporateEvents200Response
+import com.massive.client.models.GetV2AggsGroupedLocaleUsMarketIndicesDate200Response
 import com.massive.client.models.ListConditions200Response
 import com.massive.client.models.ListDividends200Response
 import com.massive.client.models.ListExchanges200Response
@@ -2824,6 +2825,16 @@ class DefaultApiTest : ShouldSpec() {
             //val limit : kotlin.Int = 56 // kotlin.Int | Limit the maximum number of results returned. Defaults to '100' if not specified. The maximum allowed limit is '50000'.
             //val sort : kotlin.String = sort_example // kotlin.String | A comma separated list of sort columns. For each column, append '.asc' or '.desc' to specify the sort direction. The sort column defaults to 'date' if not specified. The sort order defaults to 'desc' if not specified.
             //val result : GetTmxV1CorporateEvents200Response = apiInstance.getTmxV1CorporateEvents(date, dateAnyOf, dateGt, dateGte, dateLt, dateLte, type, typeAnyOf, typeGt, typeGte, typeLt, typeLte, status, statusAnyOf, statusGt, statusGte, statusLt, statusLte, ticker, tickerAnyOf, tickerGt, tickerGte, tickerLt, tickerLte, isin, isinAnyOf, isinGt, isinGte, isinLt, isinLte, tradingVenue, tradingVenueAnyOf, tradingVenueGt, tradingVenueGte, tradingVenueLt, tradingVenueLte, tmxCompanyId, tmxCompanyIdGt, tmxCompanyIdGte, tmxCompanyIdLt, tmxCompanyIdLte, tmxRecordId, tmxRecordIdAnyOf, tmxRecordIdGt, tmxRecordIdGte, tmxRecordIdLt, tmxRecordIdLte, limit, sort)
+            //result shouldBe ("TODO")
+        }
+
+        // to test getV2AggsGroupedLocaleUsMarketIndicesDate
+        should("test getV2AggsGroupedLocaleUsMarketIndicesDate") {
+            // uncomment below to test getV2AggsGroupedLocaleUsMarketIndicesDate
+            //val date : kotlin.String = date_example // kotlin.String | The trading date to return bars for (formatted as YYYY-MM-DD).
+            //val sort : kotlin.String = sort_example // kotlin.String | A comma separated list of sort columns. For each column, append '.asc' or '.desc' to specify the sort direction. The sort column defaults to 'ticker' if not specified. The sort order defaults to 'asc' if not specified.
+            //val limit : kotlin.Int = 56 // kotlin.Int | Limit the maximum number of results returned. Defaults to '50000' if not specified. The maximum allowed limit is '50000'.
+            //val result : GetV2AggsGroupedLocaleUsMarketIndicesDate200Response = apiInstance.getV2AggsGroupedLocaleUsMarketIndicesDate(date, sort, limit)
             //result shouldBe ("TODO")
         }
 
