@@ -129,6 +129,7 @@ All URIs are relative to *https://api.massive.com*
 | [**getStocksVXFloat**](DefaultApi.md#getStocksVXFloat) | **GET** /stocks/vX/float |  |
 | [**getTicker**](DefaultApi.md#getTicker) | **GET** /v3/reference/tickers/{ticker} | Ticker Details v3 |
 | [**getTmxV1CorporateEvents**](DefaultApi.md#getTmxV1CorporateEvents) | **GET** /tmx/v1/corporate-events |  |
+| [**getV2AggsGroupedLocaleUsMarketIndicesDate**](DefaultApi.md#getV2AggsGroupedLocaleUsMarketIndicesDate) | **GET** /v2/aggs/grouped/locale/us/market/indices/{date} |  |
 | [**listConditions**](DefaultApi.md#listConditions) | **GET** /v3/reference/conditions | Conditions |
 | [**listDividends**](DefaultApi.md#listDividends) | **GET** /v3/reference/dividends | Dividends v3 |
 | [**listExchanges**](DefaultApi.md#listExchanges) | **GET** /v3/reference/exchanges | Exchanges |
@@ -9584,6 +9585,59 @@ try {
 ### Return type
 
 [**GetTmxV1CorporateEvents200Response**](GetTmxV1CorporateEvents200Response.md)
+
+### Authorization
+
+
+Configure apiKey:
+    ApiClient.apiKey["apiKey"] = ""
+    ApiClient.apiKeyPrefix["apiKey"] = ""
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+<a id="getV2AggsGroupedLocaleUsMarketIndicesDate"></a>
+# **getV2AggsGroupedLocaleUsMarketIndicesDate**
+> GetV2AggsGroupedLocaleUsMarketIndicesDate200Response getV2AggsGroupedLocaleUsMarketIndicesDate(date, sort, limit)
+
+
+
+Retrieve the daily open, high, low, and close (OHLC) values for every index on a specified trading date. Each record holds one index&#39;s daily bar, giving a market-wide snapshot of index levels for that day in a single request.  This endpoint replaces the Go aggs API&#39;s grouped daily endpoint for indices and keeps its response shape (&#x60;queryCount&#x60;, &#x60;resultsCount&#x60;, &#x60;adjusted&#x60;, &#x60;count&#x60;, and a &#x60;DELAYED&#x60; status for delayed plans).  Use Cases: Market-wide index analysis, daily index snapshots, historical research.
+
+### Example
+```kotlin
+// Import classes:
+//import com.massive.client.infrastructure.*
+//import com.massive.client.models.*
+
+val apiInstance = DefaultApi()
+val date : kotlin.String = date_example // kotlin.String | The trading date to return bars for (formatted as YYYY-MM-DD).
+val sort : kotlin.String = sort_example // kotlin.String | A comma separated list of sort columns. For each column, append '.asc' or '.desc' to specify the sort direction. The sort column defaults to 'ticker' if not specified. The sort order defaults to 'asc' if not specified.
+val limit : kotlin.Int = 56 // kotlin.Int | Limit the maximum number of results returned. Defaults to '50000' if not specified. The maximum allowed limit is '50000'.
+try {
+    val result : GetV2AggsGroupedLocaleUsMarketIndicesDate200Response = apiInstance.getV2AggsGroupedLocaleUsMarketIndicesDate(date, sort, limit)
+    println(result)
+} catch (e: ClientException) {
+    println("4xx response calling DefaultApi#getV2AggsGroupedLocaleUsMarketIndicesDate")
+    e.printStackTrace()
+} catch (e: ServerException) {
+    println("5xx response calling DefaultApi#getV2AggsGroupedLocaleUsMarketIndicesDate")
+    e.printStackTrace()
+}
+```
+
+### Parameters
+| **date** | **kotlin.String**| The trading date to return bars for (formatted as YYYY-MM-DD). | |
+| **sort** | **kotlin.String**| A comma separated list of sort columns. For each column, append &#39;.asc&#39; or &#39;.desc&#39; to specify the sort direction. The sort column defaults to &#39;ticker&#39; if not specified. The sort order defaults to &#39;asc&#39; if not specified. | [optional] [default to &quot;ticker.asc&quot;] |
+| Name | Type | Description  | Notes |
+| ------------- | ------------- | ------------- | ------------- |
+| **limit** | **kotlin.Int**| Limit the maximum number of results returned. Defaults to &#39;50000&#39; if not specified. The maximum allowed limit is &#39;50000&#39;. | [optional] [default to 50000] |
+
+### Return type
+
+[**GetV2AggsGroupedLocaleUsMarketIndicesDate200Response**](GetV2AggsGroupedLocaleUsMarketIndicesDate200Response.md)
 
 ### Authorization
 

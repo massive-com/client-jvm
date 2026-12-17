@@ -143,6 +143,7 @@ import com.massive.client.models.GetStocksV1Splits200Response
 import com.massive.client.models.GetStocksVXFloat200Response
 import com.massive.client.models.GetTicker200Response
 import com.massive.client.models.GetTmxV1CorporateEvents200Response
+import com.massive.client.models.GetV2AggsGroupedLocaleUsMarketIndicesDate200Response
 import com.massive.client.models.ListConditions200Response
 import com.massive.client.models.ListDividends200Response
 import com.massive.client.models.ListExchanges200Response
@@ -21127,6 +21128,93 @@ open class DefaultApi(basePath: kotlin.String = defaultBasePath, client: Call.Fa
         return RequestConfig(
             method = RequestMethod.GET,
             path = "/tmx/v1/corporate-events",
+            query = localVariableQuery,
+            headers = localVariableHeaders,
+            requiresAuthentication = true,
+            body = localVariableBody
+        )
+    }
+
+    /**
+     * GET /v2/aggs/grouped/locale/us/market/indices/{date}
+     * 
+     * Retrieve the daily open, high, low, and close (OHLC) values for every index on a specified trading date. Each record holds one index&#39;s daily bar, giving a market-wide snapshot of index levels for that day in a single request.  This endpoint replaces the Go aggs API&#39;s grouped daily endpoint for indices and keeps its response shape (&#x60;queryCount&#x60;, &#x60;resultsCount&#x60;, &#x60;adjusted&#x60;, &#x60;count&#x60;, and a &#x60;DELAYED&#x60; status for delayed plans).  Use Cases: Market-wide index analysis, daily index snapshots, historical research.
+     * @param date The trading date to return bars for (formatted as YYYY-MM-DD).
+     * @param sort A comma separated list of sort columns. For each column, append &#39;.asc&#39; or &#39;.desc&#39; to specify the sort direction. The sort column defaults to &#39;ticker&#39; if not specified. The sort order defaults to &#39;asc&#39; if not specified. (optional, default to "ticker.asc")
+     * @param limit Limit the maximum number of results returned. Defaults to &#39;50000&#39; if not specified. The maximum allowed limit is &#39;50000&#39;. (optional, default to 50000)
+     * @return GetV2AggsGroupedLocaleUsMarketIndicesDate200Response
+     * @throws IllegalStateException If the request is not correctly configured
+     * @throws IOException Rethrows the OkHttp execute method exception
+     * @throws UnsupportedOperationException If the API returns an informational or redirection response
+     * @throws ClientException If the API returns a client error response
+     * @throws ServerException If the API returns a server error response
+     */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
+    fun getV2AggsGroupedLocaleUsMarketIndicesDate(date: kotlin.String, sort: kotlin.String? = "ticker.asc", limit: kotlin.Int? = 50000) : GetV2AggsGroupedLocaleUsMarketIndicesDate200Response {
+        val localVarResponse = getV2AggsGroupedLocaleUsMarketIndicesDateWithHttpInfo(date = date, sort = sort, limit = limit)
+
+        return when (localVarResponse.responseType) {
+            ResponseType.Success -> (localVarResponse as Success<*>).data as GetV2AggsGroupedLocaleUsMarketIndicesDate200Response
+            ResponseType.Informational -> throw UnsupportedOperationException("Client does not support Informational responses.")
+            ResponseType.Redirection -> throw UnsupportedOperationException("Client does not support Redirection responses.")
+            ResponseType.ClientError -> {
+                val localVarError = localVarResponse as ClientError<*>
+                throw ClientException("Client error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+            ResponseType.ServerError -> {
+                val localVarError = localVarResponse as ServerError<*>
+                throw ServerException("Server error : ${localVarError.statusCode} ${localVarError.message.orEmpty()} ${localVarError.body}", localVarError.statusCode, localVarResponse)
+            }
+        }
+    }
+
+    /**
+     * GET /v2/aggs/grouped/locale/us/market/indices/{date}
+     * 
+     * Retrieve the daily open, high, low, and close (OHLC) values for every index on a specified trading date. Each record holds one index&#39;s daily bar, giving a market-wide snapshot of index levels for that day in a single request.  This endpoint replaces the Go aggs API&#39;s grouped daily endpoint for indices and keeps its response shape (&#x60;queryCount&#x60;, &#x60;resultsCount&#x60;, &#x60;adjusted&#x60;, &#x60;count&#x60;, and a &#x60;DELAYED&#x60; status for delayed plans).  Use Cases: Market-wide index analysis, daily index snapshots, historical research.
+     * @param date The trading date to return bars for (formatted as YYYY-MM-DD).
+     * @param sort A comma separated list of sort columns. For each column, append &#39;.asc&#39; or &#39;.desc&#39; to specify the sort direction. The sort column defaults to &#39;ticker&#39; if not specified. The sort order defaults to &#39;asc&#39; if not specified. (optional, default to "ticker.asc")
+     * @param limit Limit the maximum number of results returned. Defaults to &#39;50000&#39; if not specified. The maximum allowed limit is &#39;50000&#39;. (optional, default to 50000)
+     * @return ApiResponse<GetV2AggsGroupedLocaleUsMarketIndicesDate200Response?>
+     * @throws IllegalStateException If the request is not correctly configured
+     * @throws IOException Rethrows the OkHttp execute method exception
+     */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class)
+    fun getV2AggsGroupedLocaleUsMarketIndicesDateWithHttpInfo(date: kotlin.String, sort: kotlin.String?, limit: kotlin.Int?) : ApiResponse<GetV2AggsGroupedLocaleUsMarketIndicesDate200Response?> {
+        val localVariableConfig = getV2AggsGroupedLocaleUsMarketIndicesDateRequestConfig(date = date, sort = sort, limit = limit)
+
+        return request<Unit, GetV2AggsGroupedLocaleUsMarketIndicesDate200Response>(
+            localVariableConfig
+        )
+    }
+
+    /**
+     * To obtain the request config of the operation getV2AggsGroupedLocaleUsMarketIndicesDate
+     *
+     * @param date The trading date to return bars for (formatted as YYYY-MM-DD).
+     * @param sort A comma separated list of sort columns. For each column, append &#39;.asc&#39; or &#39;.desc&#39; to specify the sort direction. The sort column defaults to &#39;ticker&#39; if not specified. The sort order defaults to &#39;asc&#39; if not specified. (optional, default to "ticker.asc")
+     * @param limit Limit the maximum number of results returned. Defaults to &#39;50000&#39; if not specified. The maximum allowed limit is &#39;50000&#39;. (optional, default to 50000)
+     * @return RequestConfig
+     */
+    fun getV2AggsGroupedLocaleUsMarketIndicesDateRequestConfig(date: kotlin.String, sort: kotlin.String?, limit: kotlin.Int?) : RequestConfig<Unit> {
+        val localVariableBody = null
+        val localVariableQuery: MultiValueMap = mutableMapOf<kotlin.String, kotlin.collections.List<kotlin.String>>()
+            .apply {
+                if (sort != null) {
+                    put("sort", listOf(sort.toString()))
+                }
+                if (limit != null) {
+                    put("limit", listOf(limit.toString()))
+                }
+            }
+        val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Accept"] = "application/json"
+
+        return RequestConfig(
+            method = RequestMethod.GET,
+            path = "/v2/aggs/grouped/locale/us/market/indices/{date}".replace("{"+"date"+"}", encodeURIComponent(date.toString())),
             query = localVariableQuery,
             headers = localVariableHeaders,
             requiresAuthentication = true,
