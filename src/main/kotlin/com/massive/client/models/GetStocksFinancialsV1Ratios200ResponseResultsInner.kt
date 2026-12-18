@@ -38,7 +38,7 @@ import com.squareup.moshi.JsonClass
  * @param cik Central Index Key (CIK) number assigned by the SEC to identify the company.
  * @param current Current ratio, calculated as total current assets divided by total current liabilities, measuring short-term liquidity.
  * @param debtToEquity Debt-to-equity ratio, calculated as total debt (current debt plus long-term debt) divided by total shareholders' equity, measuring financial leverage.
- * @param dividendYield Dividend yield, calculated as annual dividends per share divided by stock price, measuring the income return on investment.
+ * @param dividendYield Dividend yield, calculated as the sum of regular cash dividends per share with an ex-dividend date in the trailing twelve months, divided by the latest close price. Special, supplemental, and irregular dividends are excluded so the value reflects the recurring payout, and amounts are split-adjusted to the current share basis. Because it is a trailing measure it reflects dividends actually paid over the prior year, so it lags a recent dividend increase or cut until a full year has elapsed. In a small number of cases the trailing-year window contains one more or one fewer payment than the stated payment frequency, slightly over- or understating the yield. Not populated for securities that lack a common-share count, such as preferred shares and warrants.
  * @param earningsPerShare Earnings per share, calculated as trailing twelve months (TTM) net income available to common shareholders divided by point-in-time shares outstanding as of the price date, assuming all shares of other share classes are converted to this share class. This is not weighted average basic or diluted shares outstanding, so this value will not match the reported basic or diluted EPS on the income statements endpoint.
  * @param enterpriseValue Enterprise value, calculated as market capitalization plus total debt minus cash and cash equivalents, representing total company value.
  * @param evToEbitda Enterprise value to EBITDA ratio, calculated as enterprise value divided by EBITDA, measuring company valuation relative to earnings before interest, taxes, depreciation, and amortization.
@@ -90,7 +90,7 @@ data class GetStocksFinancialsV1Ratios200ResponseResultsInner (
     @Json(name = "debt_to_equity")
     val debtToEquity: kotlin.Double? = null,
 
-    /* Dividend yield, calculated as annual dividends per share divided by stock price, measuring the income return on investment. */
+    /* Dividend yield, calculated as the sum of regular cash dividends per share with an ex-dividend date in the trailing twelve months, divided by the latest close price. Special, supplemental, and irregular dividends are excluded so the value reflects the recurring payout, and amounts are split-adjusted to the current share basis. Because it is a trailing measure it reflects dividends actually paid over the prior year, so it lags a recent dividend increase or cut until a full year has elapsed. In a small number of cases the trailing-year window contains one more or one fewer payment than the stated payment frequency, slightly over- or understating the yield. Not populated for securities that lack a common-share count, such as preferred shares and warrants. */
     @Json(name = "dividend_yield")
     val dividendYield: kotlin.Double? = null,
 
