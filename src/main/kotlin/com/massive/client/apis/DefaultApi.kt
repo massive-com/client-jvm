@@ -12143,7 +12143,7 @@ open class DefaultApi(basePath: kotlin.String = defaultBasePath, client: Call.Fa
      * @param expirationDateGte Filter greater than or equal to the value. Value must be formatted &#39;yyyy-mm-dd&#39;. (optional)
      * @param expirationDateLt Filter less than the value. Value must be formatted &#39;yyyy-mm-dd&#39;. (optional)
      * @param expirationDateLte Filter less than or equal to the value. Value must be formatted &#39;yyyy-mm-dd&#39;. (optional)
-     * @param date The trading date the open interest applies to (formatted as YYYY-MM-DD). Value must be formatted &#39;yyyy-mm-dd&#39;. (optional)
+     * @param date The trading day on which OPRA published this open interest figure, in YYYY-MM-DD format (America/New_York). Open interest is calculated after the close and published the next morning, so the figure dated D reflects positions as of the close of the previous trading session. Value must be formatted &#39;yyyy-mm-dd&#39;. (optional)
      * @param dateGt Filter greater than the value. Value must be formatted &#39;yyyy-mm-dd&#39;. (optional)
      * @param dateGte Filter greater than or equal to the value. Value must be formatted &#39;yyyy-mm-dd&#39;. (optional)
      * @param dateLt Filter less than the value. Value must be formatted &#39;yyyy-mm-dd&#39;. (optional)
@@ -12200,7 +12200,7 @@ open class DefaultApi(basePath: kotlin.String = defaultBasePath, client: Call.Fa
      * @param expirationDateGte Filter greater than or equal to the value. Value must be formatted &#39;yyyy-mm-dd&#39;. (optional)
      * @param expirationDateLt Filter less than the value. Value must be formatted &#39;yyyy-mm-dd&#39;. (optional)
      * @param expirationDateLte Filter less than or equal to the value. Value must be formatted &#39;yyyy-mm-dd&#39;. (optional)
-     * @param date The trading date the open interest applies to (formatted as YYYY-MM-DD). Value must be formatted &#39;yyyy-mm-dd&#39;. (optional)
+     * @param date The trading day on which OPRA published this open interest figure, in YYYY-MM-DD format (America/New_York). Open interest is calculated after the close and published the next morning, so the figure dated D reflects positions as of the close of the previous trading session. Value must be formatted &#39;yyyy-mm-dd&#39;. (optional)
      * @param dateGt Filter greater than the value. Value must be formatted &#39;yyyy-mm-dd&#39;. (optional)
      * @param dateGte Filter greater than or equal to the value. Value must be formatted &#39;yyyy-mm-dd&#39;. (optional)
      * @param dateLt Filter less than the value. Value must be formatted &#39;yyyy-mm-dd&#39;. (optional)
@@ -12243,7 +12243,7 @@ open class DefaultApi(basePath: kotlin.String = defaultBasePath, client: Call.Fa
      * @param expirationDateGte Filter greater than or equal to the value. Value must be formatted &#39;yyyy-mm-dd&#39;. (optional)
      * @param expirationDateLt Filter less than the value. Value must be formatted &#39;yyyy-mm-dd&#39;. (optional)
      * @param expirationDateLte Filter less than or equal to the value. Value must be formatted &#39;yyyy-mm-dd&#39;. (optional)
-     * @param date The trading date the open interest applies to (formatted as YYYY-MM-DD). Value must be formatted &#39;yyyy-mm-dd&#39;. (optional)
+     * @param date The trading day on which OPRA published this open interest figure, in YYYY-MM-DD format (America/New_York). Open interest is calculated after the close and published the next morning, so the figure dated D reflects positions as of the close of the previous trading session. Value must be formatted &#39;yyyy-mm-dd&#39;. (optional)
      * @param dateGt Filter greater than the value. Value must be formatted &#39;yyyy-mm-dd&#39;. (optional)
      * @param dateGte Filter greater than or equal to the value. Value must be formatted &#39;yyyy-mm-dd&#39;. (optional)
      * @param dateLt Filter less than the value. Value must be formatted &#39;yyyy-mm-dd&#39;. (optional)
@@ -12358,7 +12358,7 @@ open class DefaultApi(basePath: kotlin.String = defaultBasePath, client: Call.Fa
      * @param underlyingTickerGte Filter greater than or equal to the value. (optional)
      * @param underlyingTickerLt Filter less than the value. (optional)
      * @param underlyingTickerLte Filter less than or equal to the value. (optional)
-     * @param date The trading date the open interest applies to (formatted as YYYY-MM-DD). Value must be formatted &#39;yyyy-mm-dd&#39;. (optional)
+     * @param date The trading day on which OPRA published this open interest figure, in YYYY-MM-DD format (America/New_York). Open interest is calculated after the close and published the next morning, so the figure dated D reflects positions as of the close of the previous trading session. Value must be formatted &#39;yyyy-mm-dd&#39;. (optional)
      * @param dateGt Filter greater than the value. Value must be formatted &#39;yyyy-mm-dd&#39;. (optional)
      * @param dateGte Filter greater than or equal to the value. Value must be formatted &#39;yyyy-mm-dd&#39;. (optional)
      * @param dateLt Filter less than the value. Value must be formatted &#39;yyyy-mm-dd&#39;. (optional)
@@ -12402,7 +12402,7 @@ open class DefaultApi(basePath: kotlin.String = defaultBasePath, client: Call.Fa
      * @param underlyingTickerGte Filter greater than or equal to the value. (optional)
      * @param underlyingTickerLt Filter less than the value. (optional)
      * @param underlyingTickerLte Filter less than or equal to the value. (optional)
-     * @param date The trading date the open interest applies to (formatted as YYYY-MM-DD). Value must be formatted &#39;yyyy-mm-dd&#39;. (optional)
+     * @param date The trading day on which OPRA published this open interest figure, in YYYY-MM-DD format (America/New_York). Open interest is calculated after the close and published the next morning, so the figure dated D reflects positions as of the close of the previous trading session. Value must be formatted &#39;yyyy-mm-dd&#39;. (optional)
      * @param dateGt Filter greater than the value. Value must be formatted &#39;yyyy-mm-dd&#39;. (optional)
      * @param dateGte Filter greater than or equal to the value. Value must be formatted &#39;yyyy-mm-dd&#39;. (optional)
      * @param dateLt Filter less than the value. Value must be formatted &#39;yyyy-mm-dd&#39;. (optional)
@@ -12432,7 +12432,7 @@ open class DefaultApi(basePath: kotlin.String = defaultBasePath, client: Call.Fa
      * @param underlyingTickerGte Filter greater than or equal to the value. (optional)
      * @param underlyingTickerLt Filter less than the value. (optional)
      * @param underlyingTickerLte Filter less than or equal to the value. (optional)
-     * @param date The trading date the open interest applies to (formatted as YYYY-MM-DD). Value must be formatted &#39;yyyy-mm-dd&#39;. (optional)
+     * @param date The trading day on which OPRA published this open interest figure, in YYYY-MM-DD format (America/New_York). Open interest is calculated after the close and published the next morning, so the figure dated D reflects positions as of the close of the previous trading session. Value must be formatted &#39;yyyy-mm-dd&#39;. (optional)
      * @param dateGt Filter greater than the value. Value must be formatted &#39;yyyy-mm-dd&#39;. (optional)
      * @param dateGte Filter greater than or equal to the value. Value must be formatted &#39;yyyy-mm-dd&#39;. (optional)
      * @param dateLt Filter less than the value. Value must be formatted &#39;yyyy-mm-dd&#39;. (optional)
@@ -16887,7 +16887,7 @@ open class DefaultApi(basePath: kotlin.String = defaultBasePath, client: Call.Fa
      * @param priceToFreeCashFlowGte Filter greater than or equal to the value. Value must be a floating point number. (optional)
      * @param priceToFreeCashFlowLt Filter less than the value. Value must be a floating point number. (optional)
      * @param priceToFreeCashFlowLte Filter less than or equal to the value. Value must be a floating point number. (optional)
-     * @param dividendYield Dividend yield, calculated as annual dividends per share divided by stock price, measuring the income return on investment. Value must be a floating point number. (optional)
+     * @param dividendYield Dividend yield, calculated as the sum of regular cash dividends per share with an ex-dividend date in the trailing twelve months, divided by the latest close price. Special, supplemental, and irregular dividends are excluded so the value reflects the recurring payout, and amounts are split-adjusted to the current share basis. Because it is a trailing measure it reflects dividends actually paid over the prior year, so it lags a recent dividend increase or cut until a full year has elapsed. In a small number of cases the trailing-year window contains one more or one fewer payment than the stated payment frequency, slightly over- or understating the yield. Not populated for securities that lack a common-share count, such as preferred shares and warrants. Value must be a floating point number. (optional)
      * @param dividendYieldGt Filter greater than the value. Value must be a floating point number. (optional)
      * @param dividendYieldGte Filter greater than or equal to the value. Value must be a floating point number. (optional)
      * @param dividendYieldLt Filter less than the value. Value must be a floating point number. (optional)
@@ -17032,7 +17032,7 @@ open class DefaultApi(basePath: kotlin.String = defaultBasePath, client: Call.Fa
      * @param priceToFreeCashFlowGte Filter greater than or equal to the value. Value must be a floating point number. (optional)
      * @param priceToFreeCashFlowLt Filter less than the value. Value must be a floating point number. (optional)
      * @param priceToFreeCashFlowLte Filter less than or equal to the value. Value must be a floating point number. (optional)
-     * @param dividendYield Dividend yield, calculated as annual dividends per share divided by stock price, measuring the income return on investment. Value must be a floating point number. (optional)
+     * @param dividendYield Dividend yield, calculated as the sum of regular cash dividends per share with an ex-dividend date in the trailing twelve months, divided by the latest close price. Special, supplemental, and irregular dividends are excluded so the value reflects the recurring payout, and amounts are split-adjusted to the current share basis. Because it is a trailing measure it reflects dividends actually paid over the prior year, so it lags a recent dividend increase or cut until a full year has elapsed. In a small number of cases the trailing-year window contains one more or one fewer payment than the stated payment frequency, slightly over- or understating the yield. Not populated for securities that lack a common-share count, such as preferred shares and warrants. Value must be a floating point number. (optional)
      * @param dividendYieldGt Filter greater than the value. Value must be a floating point number. (optional)
      * @param dividendYieldGte Filter greater than or equal to the value. Value must be a floating point number. (optional)
      * @param dividendYieldLt Filter less than the value. Value must be a floating point number. (optional)
@@ -17163,7 +17163,7 @@ open class DefaultApi(basePath: kotlin.String = defaultBasePath, client: Call.Fa
      * @param priceToFreeCashFlowGte Filter greater than or equal to the value. Value must be a floating point number. (optional)
      * @param priceToFreeCashFlowLt Filter less than the value. Value must be a floating point number. (optional)
      * @param priceToFreeCashFlowLte Filter less than or equal to the value. Value must be a floating point number. (optional)
-     * @param dividendYield Dividend yield, calculated as annual dividends per share divided by stock price, measuring the income return on investment. Value must be a floating point number. (optional)
+     * @param dividendYield Dividend yield, calculated as the sum of regular cash dividends per share with an ex-dividend date in the trailing twelve months, divided by the latest close price. Special, supplemental, and irregular dividends are excluded so the value reflects the recurring payout, and amounts are split-adjusted to the current share basis. Because it is a trailing measure it reflects dividends actually paid over the prior year, so it lags a recent dividend increase or cut until a full year has elapsed. In a small number of cases the trailing-year window contains one more or one fewer payment than the stated payment frequency, slightly over- or understating the yield. Not populated for securities that lack a common-share count, such as preferred shares and warrants. Value must be a floating point number. (optional)
      * @param dividendYieldGt Filter greater than the value. Value must be a floating point number. (optional)
      * @param dividendYieldGte Filter greater than or equal to the value. Value must be a floating point number. (optional)
      * @param dividendYieldLt Filter less than the value. Value must be a floating point number. (optional)
@@ -18102,7 +18102,7 @@ open class DefaultApi(basePath: kotlin.String = defaultBasePath, client: Call.Fa
     /**
      * GET /v1/open-close/{stocksTicker}/{date}
      * Daily Open/Close
-     * Get the open, close and afterhours prices of a stock symbol on a certain date. 
+     * Get the open, close, pre-market, after-hours and overnight prices of a stock symbol on a certain date. 
      * @param stocksTicker Specify a case-sensitive ticker symbol. For example, AAPL represents Apple Inc.
      * @param date The date of the requested open/close in the format YYYY-MM-DD.
      * @param adjusted Whether or not the results are adjusted for splits.  By default, results are adjusted. Set this to false to get results that are NOT adjusted for splits.  (optional)
@@ -18136,7 +18136,7 @@ open class DefaultApi(basePath: kotlin.String = defaultBasePath, client: Call.Fa
     /**
      * GET /v1/open-close/{stocksTicker}/{date}
      * Daily Open/Close
-     * Get the open, close and afterhours prices of a stock symbol on a certain date. 
+     * Get the open, close, pre-market, after-hours and overnight prices of a stock symbol on a certain date. 
      * @param stocksTicker Specify a case-sensitive ticker symbol. For example, AAPL represents Apple Inc.
      * @param date The date of the requested open/close in the format YYYY-MM-DD.
      * @param adjusted Whether or not the results are adjusted for splits.  By default, results are adjusted. Set this to false to get results that are NOT adjusted for splits.  (optional)
@@ -18769,7 +18769,7 @@ open class DefaultApi(basePath: kotlin.String = defaultBasePath, client: Call.Fa
     /**
      * GET /v2/snapshot/locale/us/markets/stocks/{direction}
      * Gainers/Losers
-     * Get the most up-to-date market data for the current top 20 gainers or losers of the day in the stocks/equities markets. &lt;br /&gt; &lt;br /&gt; Top gainers are those tickers whose price has increased by the highest percentage since the previous day&#39;s close. Top losers are those tickers whose price has decreased by the highest percentage since the previous day&#39;s close. This output will only include tickers with a trading volume of 10,000 or more. &lt;br /&gt; &lt;br /&gt; Note: Snapshot data is cleared at 3:30am EST and gets populated as data is received from the exchanges. 
+     * Get the most up-to-date market data for the current top 20 gainers or losers of the day in the stocks/equities markets. &lt;br /&gt; &lt;br /&gt; Top gainers are those tickers whose price has increased by the highest percentage since the previous day&#39;s close. Top losers are those tickers whose price has decreased by the highest percentage since the previous day&#39;s close. This output will only include tickers with a trading volume of 10,000 or more. &lt;br /&gt; &lt;br /&gt; Note: Snapshot data is cleared daily before the overnight session opens at 9:00 PM ET and gets populated as data is received from the exchanges. 
      * @param direction The direction of the snapshot results to return. 
      * @param includeOtc Include OTC securities in the response. Default is false (don&#39;t include OTC securities).  (optional)
      * @return GetStocksSnapshotDirection200Response
@@ -18802,7 +18802,7 @@ open class DefaultApi(basePath: kotlin.String = defaultBasePath, client: Call.Fa
     /**
      * GET /v2/snapshot/locale/us/markets/stocks/{direction}
      * Gainers/Losers
-     * Get the most up-to-date market data for the current top 20 gainers or losers of the day in the stocks/equities markets. &lt;br /&gt; &lt;br /&gt; Top gainers are those tickers whose price has increased by the highest percentage since the previous day&#39;s close. Top losers are those tickers whose price has decreased by the highest percentage since the previous day&#39;s close. This output will only include tickers with a trading volume of 10,000 or more. &lt;br /&gt; &lt;br /&gt; Note: Snapshot data is cleared at 3:30am EST and gets populated as data is received from the exchanges. 
+     * Get the most up-to-date market data for the current top 20 gainers or losers of the day in the stocks/equities markets. &lt;br /&gt; &lt;br /&gt; Top gainers are those tickers whose price has increased by the highest percentage since the previous day&#39;s close. Top losers are those tickers whose price has decreased by the highest percentage since the previous day&#39;s close. This output will only include tickers with a trading volume of 10,000 or more. &lt;br /&gt; &lt;br /&gt; Note: Snapshot data is cleared daily before the overnight session opens at 9:00 PM ET and gets populated as data is received from the exchanges. 
      * @param direction The direction of the snapshot results to return. 
      * @param includeOtc Include OTC securities in the response. Default is false (don&#39;t include OTC securities).  (optional)
      * @return ApiResponse<GetStocksSnapshotDirection200Response?>
@@ -18850,7 +18850,7 @@ open class DefaultApi(basePath: kotlin.String = defaultBasePath, client: Call.Fa
     /**
      * GET /v2/snapshot/locale/us/markets/stocks/tickers/{stocksTicker}
      * Ticker
-     * Get the most up-to-date market data for a single traded stock ticker. &lt;br /&gt; &lt;br /&gt; Note: Snapshot data is cleared at 3:30am EST and gets populated as data is received from the exchanges. This can happen as early as 4am EST. 
+     * Get the most up-to-date market data for a single traded stock ticker. &lt;br /&gt; &lt;br /&gt; Note: Snapshot data is cleared daily before the overnight session opens at 9:00 PM ET and gets populated as data is received from the exchanges. 
      * @param stocksTicker Specify a case-sensitive ticker symbol. For example, AAPL represents Apple Inc.
      * @return GetStocksSnapshotTicker200Response
      * @throws IllegalStateException If the request is not correctly configured
@@ -18882,7 +18882,7 @@ open class DefaultApi(basePath: kotlin.String = defaultBasePath, client: Call.Fa
     /**
      * GET /v2/snapshot/locale/us/markets/stocks/tickers/{stocksTicker}
      * Ticker
-     * Get the most up-to-date market data for a single traded stock ticker. &lt;br /&gt; &lt;br /&gt; Note: Snapshot data is cleared at 3:30am EST and gets populated as data is received from the exchanges. This can happen as early as 4am EST. 
+     * Get the most up-to-date market data for a single traded stock ticker. &lt;br /&gt; &lt;br /&gt; Note: Snapshot data is cleared daily before the overnight session opens at 9:00 PM ET and gets populated as data is received from the exchanges. 
      * @param stocksTicker Specify a case-sensitive ticker symbol. For example, AAPL represents Apple Inc.
      * @return ApiResponse<GetStocksSnapshotTicker200Response?>
      * @throws IllegalStateException If the request is not correctly configured
@@ -18923,7 +18923,7 @@ open class DefaultApi(basePath: kotlin.String = defaultBasePath, client: Call.Fa
     /**
      * GET /v2/snapshot/locale/us/markets/stocks/tickers
      * All Tickers
-     * Get the most up-to-date market data for all traded stock symbols. &lt;br /&gt; &lt;br /&gt; Note: Snapshot data is cleared at 3:30am EST and gets populated as data is received from the exchanges. This can happen as early as 4am EST. 
+     * Get the most up-to-date market data for all traded stock symbols. &lt;br /&gt; &lt;br /&gt; Note: Snapshot data is cleared daily before the overnight session opens at 9:00 PM ET and gets populated as data is received from the exchanges. 
      * @param tickers A case-sensitive comma separated list of tickers to get snapshots for. For example, AAPL,TSLA,GOOG. Empty string defaults to querying all tickers. (optional)
      * @param includeOtc Include OTC securities in the response. Default is false (don&#39;t include OTC securities).  (optional)
      * @return GetStocksSnapshotTickers200Response
@@ -18956,7 +18956,7 @@ open class DefaultApi(basePath: kotlin.String = defaultBasePath, client: Call.Fa
     /**
      * GET /v2/snapshot/locale/us/markets/stocks/tickers
      * All Tickers
-     * Get the most up-to-date market data for all traded stock symbols. &lt;br /&gt; &lt;br /&gt; Note: Snapshot data is cleared at 3:30am EST and gets populated as data is received from the exchanges. This can happen as early as 4am EST. 
+     * Get the most up-to-date market data for all traded stock symbols. &lt;br /&gt; &lt;br /&gt; Note: Snapshot data is cleared daily before the overnight session opens at 9:00 PM ET and gets populated as data is received from the exchanges. 
      * @param tickers A case-sensitive comma separated list of tickers to get snapshots for. For example, AAPL,TSLA,GOOG. Empty string defaults to querying all tickers. (optional)
      * @param includeOtc Include OTC securities in the response. Default is false (don&#39;t include OTC securities).  (optional)
      * @return ApiResponse<GetStocksSnapshotTickers200Response?>

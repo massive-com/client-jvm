@@ -40,6 +40,7 @@ import com.squareup.moshi.JsonClass
  * @param volume The trading volume of the symbol in the given time period.
  * @param afterHours The close price of the ticker symbol in after hours trading.
  * @param otc Whether or not this aggregate is for an OTC ticker. This field will be left off if false.
+ * @param overnightTrading The first price of the ticker symbol in overnight trading.
  * @param preMarket The open price of the ticker symbol in pre-market trading.
  */
 
@@ -85,6 +86,10 @@ data class StocksOpenClose (
     /* Whether or not this aggregate is for an OTC ticker. This field will be left off if false. */
     @Json(name = "otc")
     val otc: kotlin.Boolean? = null,
+
+    /* The first price of the ticker symbol in overnight trading. */
+    @Json(name = "overnightTrading")
+    val overnightTrading: kotlin.Double? = null,
 
     /* The open price of the ticker symbol in pre-market trading. */
     @Json(name = "preMarket")

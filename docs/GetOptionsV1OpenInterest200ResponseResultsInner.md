@@ -4,7 +4,7 @@
 ## Properties
 | Name | Type | Description | Notes |
 | ------------ | ------------- | ------------- | ------------- |
-| **date** | [**java.time.LocalDate**](java.time.LocalDate.md) | The trading date the open interest applies to (formatted as YYYY-MM-DD). |  |
+| **date** | [**java.time.LocalDate**](java.time.LocalDate.md) | The trading day on which OPRA published this open interest figure, in YYYY-MM-DD format (America/New_York). Open interest is calculated after the close and published the next morning, so the figure dated D reflects positions as of the close of the previous trading session. |  |
 | **ticker** | **kotlin.String** | The options ticker symbol (e.g., O:SPY260123C00687000). |  |
 | **contractType** | **kotlin.String** | The contract type. Possible values: call, put. |  [optional] |
 | **expirationDate** | [**java.time.LocalDate**](java.time.LocalDate.md) | The date the contract expires (formatted as YYYY-MM-DD). |  [optional] |
