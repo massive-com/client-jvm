@@ -93,6 +93,12 @@ class StocksOpenCloseTest : ShouldSpec() {
             //modelInstance.otc shouldBe ("TODO")
         }
 
+        // to test the property `overnightTrading` - The first price of the ticker symbol in overnight trading.
+        should("test overnightTrading") {
+            // uncomment below to test the property
+            //modelInstance.overnightTrading shouldBe ("TODO")
+        }
+
         // to test the property `preMarket` - The open price of the ticker symbol in pre-market trading.
         should("test preMarket") {
             // uncomment below to test the property

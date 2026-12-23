@@ -33,7 +33,7 @@ class GetOptionsV1OpenInterest200ResponseResultsInnerTest : ShouldSpec() {
         // uncomment below to create an instance of GetOptionsV1OpenInterest200ResponseResultsInner
         //val modelInstance = GetOptionsV1OpenInterest200ResponseResultsInner()
 
-        // to test the property `date` - The trading date the open interest applies to (formatted as YYYY-MM-DD).
+        // to test the property `date` - The trading day on which OPRA published this open interest figure, in YYYY-MM-DD format (America/New_York). Open interest is calculated after the close and published the next morning, so the figure dated D reflects positions as of the close of the previous trading session.
         should("test date") {
             // uncomment below to test the property
             //modelInstance.date shouldBe ("TODO")

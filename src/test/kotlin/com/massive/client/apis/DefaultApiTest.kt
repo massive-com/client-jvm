@@ -1676,7 +1676,7 @@ class DefaultApiTest : ShouldSpec() {
             //val expirationDateGte : kotlin.String = expirationDateGte_example // kotlin.String | Filter greater than or equal to the value. Value must be formatted 'yyyy-mm-dd'.
             //val expirationDateLt : kotlin.String = expirationDateLt_example // kotlin.String | Filter less than the value. Value must be formatted 'yyyy-mm-dd'.
             //val expirationDateLte : kotlin.String = expirationDateLte_example // kotlin.String | Filter less than or equal to the value. Value must be formatted 'yyyy-mm-dd'.
-            //val date : kotlin.String = date_example // kotlin.String | The trading date the open interest applies to (formatted as YYYY-MM-DD). Value must be formatted 'yyyy-mm-dd'.
+            //val date : kotlin.String = date_example // kotlin.String | The trading day on which OPRA published this open interest figure, in YYYY-MM-DD format (America/New_York). Open interest is calculated after the close and published the next morning, so the figure dated D reflects positions as of the close of the previous trading session. Value must be formatted 'yyyy-mm-dd'.
             //val dateGt : kotlin.String = dateGt_example // kotlin.String | Filter greater than the value. Value must be formatted 'yyyy-mm-dd'.
             //val dateGte : kotlin.String = dateGte_example // kotlin.String | Filter greater than or equal to the value. Value must be formatted 'yyyy-mm-dd'.
             //val dateLt : kotlin.String = dateLt_example // kotlin.String | Filter less than the value. Value must be formatted 'yyyy-mm-dd'.
@@ -1696,7 +1696,7 @@ class DefaultApiTest : ShouldSpec() {
             //val underlyingTickerGte : kotlin.String = underlyingTickerGte_example // kotlin.String | Filter greater than or equal to the value.
             //val underlyingTickerLt : kotlin.String = underlyingTickerLt_example // kotlin.String | Filter less than the value.
             //val underlyingTickerLte : kotlin.String = underlyingTickerLte_example // kotlin.String | Filter less than or equal to the value.
-            //val date : kotlin.String = date_example // kotlin.String | The trading date the open interest applies to (formatted as YYYY-MM-DD). Value must be formatted 'yyyy-mm-dd'.
+            //val date : kotlin.String = date_example // kotlin.String | The trading day on which OPRA published this open interest figure, in YYYY-MM-DD format (America/New_York). Open interest is calculated after the close and published the next morning, so the figure dated D reflects positions as of the close of the previous trading session. Value must be formatted 'yyyy-mm-dd'.
             //val dateGt : kotlin.String = dateGt_example // kotlin.String | Filter greater than the value. Value must be formatted 'yyyy-mm-dd'.
             //val dateGte : kotlin.String = dateGte_example // kotlin.String | Filter greater than or equal to the value. Value must be formatted 'yyyy-mm-dd'.
             //val dateLt : kotlin.String = dateLt_example // kotlin.String | Filter less than the value. Value must be formatted 'yyyy-mm-dd'.
@@ -2330,7 +2330,7 @@ class DefaultApiTest : ShouldSpec() {
             //val priceToFreeCashFlowGte : kotlin.Double = 1.2 // kotlin.Double | Filter greater than or equal to the value. Value must be a floating point number.
             //val priceToFreeCashFlowLt : kotlin.Double = 1.2 // kotlin.Double | Filter less than the value. Value must be a floating point number.
             //val priceToFreeCashFlowLte : kotlin.Double = 1.2 // kotlin.Double | Filter less than or equal to the value. Value must be a floating point number.
-            //val dividendYield : kotlin.Double = 1.2 // kotlin.Double | Dividend yield, calculated as annual dividends per share divided by stock price, measuring the income return on investment. Value must be a floating point number.
+            //val dividendYield : kotlin.Double = 1.2 // kotlin.Double | Dividend yield, calculated as the sum of regular cash dividends per share with an ex-dividend date in the trailing twelve months, divided by the latest close price. Special, supplemental, and irregular dividends are excluded so the value reflects the recurring payout, and amounts are split-adjusted to the current share basis. Because it is a trailing measure it reflects dividends actually paid over the prior year, so it lags a recent dividend increase or cut until a full year has elapsed. In a small number of cases the trailing-year window contains one more or one fewer payment than the stated payment frequency, slightly over- or understating the yield. Not populated for securities that lack a common-share count, such as preferred shares and warrants. Value must be a floating point number.
             //val dividendYieldGt : kotlin.Double = 1.2 // kotlin.Double | Filter greater than the value. Value must be a floating point number.
             //val dividendYieldGte : kotlin.Double = 1.2 // kotlin.Double | Filter greater than or equal to the value. Value must be a floating point number.
             //val dividendYieldLt : kotlin.Double = 1.2 // kotlin.Double | Filter less than the value. Value must be a floating point number.
