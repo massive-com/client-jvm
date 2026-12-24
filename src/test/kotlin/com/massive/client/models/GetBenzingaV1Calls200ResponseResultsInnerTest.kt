@@ -111,7 +111,7 @@ class GetBenzingaV1Calls200ResponseResultsInnerTest : ShouldSpec() {
             //modelInstance.startTime shouldBe ("TODO")
         }
 
-        // to test the property `status` - The status of the call: scheduled (on the calendar, not started), started or in_progress (live capture running), live_completed (live capture done, full-recording transcript pending), completed (processing finished; the final transcript), failed (capture or processing failed), invalid (not a usable call, such as a bad stream or the wrong event) or link_extraction_failed (no stream link found on the webcast page). A status can change: failed and invalid can become completed when Benzinga processes the call again. Other values may appear if Benzinga adds a status.
+        // to test the property `status` - The status of the call: scheduled (on the calendar, not started), started or in_progress (live capture running), live_completed (live capture done, full-recording transcript pending), completed (processing finished; the final transcript), failed (capture or processing failed), invalid (not a usable call, such as a bad stream or the wrong event), link_extraction_failed (no stream link found on the webcast page) or deleted (removed by Benzinga, which clears everything but the call ID and start time, so look for it by benzinga_call_id or status, not by ticker). A status can change: failed, invalid and deleted calls can become completed when Benzinga processes the call again. Other values may appear if Benzinga adds a status.
         should("test status") {
             // uncomment below to test the property
             //modelInstance.status shouldBe ("TODO")

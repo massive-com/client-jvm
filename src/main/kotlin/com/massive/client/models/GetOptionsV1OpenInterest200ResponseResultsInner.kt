@@ -30,7 +30,7 @@ import com.squareup.moshi.JsonClass
 /**
  * 
  *
- * @param date The trading date the open interest applies to (formatted as YYYY-MM-DD).
+ * @param date The trading day on which OPRA published this open interest figure, in YYYY-MM-DD format (America/New_York). Open interest is calculated after the close and published the next morning, so the figure dated D reflects positions as of the close of the previous trading session.
  * @param ticker The options ticker symbol (e.g., O:SPY260123C00687000).
  * @param contractType The contract type. Possible values: call, put.
  * @param expirationDate The date the contract expires (formatted as YYYY-MM-DD).
@@ -43,7 +43,7 @@ import com.squareup.moshi.JsonClass
 
 data class GetOptionsV1OpenInterest200ResponseResultsInner (
 
-    /* The trading date the open interest applies to (formatted as YYYY-MM-DD). */
+    /* The trading day on which OPRA published this open interest figure, in YYYY-MM-DD format (America/New_York). Open interest is calculated after the close and published the next morning, so the figure dated D reflects positions as of the close of the previous trading session. */
     @Json(name = "date")
     val date: java.time.LocalDate,
 

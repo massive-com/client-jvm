@@ -57,12 +57,6 @@ class GetOptionsV1Analytics200ResponseResultsInnerTest : ShouldSpec() {
             //modelInstance.exerciseStyle shouldBe ("TODO")
         }
 
-        // to test the property `expirationDate` - Contract expiration date
-        should("test expirationDate") {
-            // uncomment below to test the property
-            //modelInstance.expirationDate shouldBe ("TODO")
-        }
-
         // to test the property `model` - Pricing model: binomial
         should("test model") {
             // uncomment below to test the property
@@ -103,6 +97,12 @@ class GetOptionsV1Analytics200ResponseResultsInnerTest : ShouldSpec() {
         should("test delta") {
             // uncomment below to test the property
             //modelInstance.delta shouldBe ("TODO")
+        }
+
+        // to test the property `expirationDate` - Contract expiration date
+        should("test expirationDate") {
+            // uncomment below to test the property
+            //modelInstance.expirationDate shouldBe ("TODO")
         }
 
         // to test the property `gamma` - Change in delta per $1 move in the underlying
