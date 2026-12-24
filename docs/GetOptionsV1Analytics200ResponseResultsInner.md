@@ -8,7 +8,6 @@
 | **date** | [**java.time.LocalDate**](java.time.LocalDate.md) | The trading date the values reflect |  |
 | **dividendYield** | **kotlin.Double** | The most recent regular dividend by ex-date times its yearly frequency, divided by underlying_price, as a decimal. 0 if none |  |
 | **exerciseStyle** | **kotlin.String** | american or european |  |
-| **expirationDate** | [**java.time.LocalDate**](java.time.LocalDate.md) | Contract expiration date |  |
 | **model** | **kotlin.String** | Pricing model: binomial |  |
 | **strikePrice** | **kotlin.Double** | Contract strike price |  |
 | **ticker** | **kotlin.String** | Options contract ticker in Massive format (e.g. O:AMD261121C00220000) |  |
@@ -16,6 +15,7 @@
 | **ask** | **kotlin.Double** | NBBO ask 15 minutes before the close |  [optional] |
 | **bid** | **kotlin.Double** | NBBO bid 15 minutes before the close |  [optional] |
 | **delta** | **kotlin.Double** | Change in option price per $1 move in the underlying |  [optional] |
+| **expirationDate** | [**java.time.LocalDate**](java.time.LocalDate.md) | Contract expiration date |  [optional] |
 | **gamma** | **kotlin.Double** | Change in delta per $1 move in the underlying |  [optional] |
 | **impliedVolatility** | **kotlin.Double** | Annualized implied volatility solved against option_price, as a decimal (0.48 means 48%). Null when the solver cannot produce a value |  [optional] |
 | **openInterest** | **kotlin.Long** | Open interest as published the morning of date, for the prior trading day&#39;s close |  [optional] |

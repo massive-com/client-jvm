@@ -34,7 +34,6 @@ import com.squareup.moshi.JsonClass
  * @param date The trading date the values reflect
  * @param dividendYield The most recent regular dividend by ex-date times its yearly frequency, divided by underlying_price, as a decimal. 0 if none
  * @param exerciseStyle american or european
- * @param expirationDate Contract expiration date
  * @param model Pricing model: binomial
  * @param strikePrice Contract strike price
  * @param ticker Options contract ticker in Massive format (e.g. O:AMD261121C00220000)
@@ -42,6 +41,7 @@ import com.squareup.moshi.JsonClass
  * @param ask NBBO ask 15 minutes before the close
  * @param bid NBBO bid 15 minutes before the close
  * @param delta Change in option price per $1 move in the underlying
+ * @param expirationDate Contract expiration date
  * @param gamma Change in delta per $1 move in the underlying
  * @param impliedVolatility Annualized implied volatility solved against option_price, as a decimal (0.48 means 48%). Null when the solver cannot produce a value
  * @param openInterest Open interest as published the morning of date, for the prior trading day's close
@@ -76,10 +76,6 @@ data class GetOptionsV1Analytics200ResponseResultsInner (
     @Json(name = "exercise_style")
     val exerciseStyle: kotlin.String,
 
-    /* Contract expiration date */
-    @Json(name = "expiration_date")
-    val expirationDate: java.time.LocalDate,
-
     /* Pricing model: binomial */
     @Json(name = "model")
     val model: kotlin.String,
@@ -107,6 +103,10 @@ data class GetOptionsV1Analytics200ResponseResultsInner (
     /* Change in option price per $1 move in the underlying */
     @Json(name = "delta")
     val delta: kotlin.Double? = null,
+
+    /* Contract expiration date */
+    @Json(name = "expiration_date")
+    val expirationDate: java.time.LocalDate? = null,
 
     /* Change in delta per $1 move in the underlying */
     @Json(name = "gamma")

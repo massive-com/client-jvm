@@ -64,7 +64,7 @@ class GetBenzingaV1Transcripts200ResponseResultsInnerTest : ShouldSpec() {
             //modelInstance.companyName shouldBe ("TODO")
         }
 
-        // to test the property `confidenceScore` - The confidence score of the transcription, ranging from 0 to 1.
+        // to test the property `confidenceScore` - The confidence score of the transcription, ranging from 0 to 1. Benzinga sets it once the transcript is finished; 0 means it has not been measured.
         should("test confidenceScore") {
             // uncomment below to test the property
             //modelInstance.confidenceScore shouldBe ("TODO")
@@ -136,10 +136,22 @@ class GetBenzingaV1Transcripts200ResponseResultsInnerTest : ShouldSpec() {
             //modelInstance.startTime shouldBe ("TODO")
         }
 
-        // to test the property `status` - The status of the call: scheduled (on the calendar, not started), started or in_progress (live capture running), live_completed (live capture done, full-recording transcript pending), completed (processing finished; the final transcript), failed (capture or processing failed), invalid (not a usable call, such as a bad stream or the wrong event) or link_extraction_failed (no stream link found on the webcast page). A status can change: failed and invalid can become completed when Benzinga processes the call again. Other values may appear if Benzinga adds a status.
+        // to test the property `status` - The status of the call: scheduled (on the calendar, not started), started or in_progress (live capture running), live_completed (live capture done, full-recording transcript pending), completed (processing finished; the final transcript), failed (capture or processing failed), invalid (not a usable call, such as a bad stream or the wrong event) or link_extraction_failed (no stream link found on the webcast page). A status can change: failed and invalid can become completed when Benzinga processes the call again. Other values may appear if Benzinga adds a status. A call that Benzinga deletes keeps its rows and last status here; /benzinga/v1/calls shows it as deleted.
         should("test status") {
             // uncomment below to test the property
             //modelInstance.status shouldBe ("TODO")
+        }
+
+        // to test the property `summary` - Benzinga's summary of the call, as plain text, or null when it has none. It covers the whole call, not one transcript.
+        should("test summary") {
+            // uncomment below to test the property
+            //modelInstance.summary shouldBe ("TODO")
+        }
+
+        // to test the property `summarySentiment` - The sentiment score Benzinga gives the call's summary, or null when it has none.
+        should("test summarySentiment") {
+            // uncomment below to test the property
+            //modelInstance.summarySentiment shouldBe ("TODO")
         }
 
         // to test the property `ticker` - The stock ticker symbol for the company associated with the conference call.
